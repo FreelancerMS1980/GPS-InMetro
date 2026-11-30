@@ -395,9 +395,10 @@
       </div>
       <div class="panel-content">
         <div class="fiscais-explicacao">
-          👥 <strong>O que é isto:</strong> lista de todas as pessoas que já se identificaram como fiscais neste dispositivo.
+          👥 <strong>O que é isto:</strong> lista de todas as pessoas que já se identificaram como fiscais neste dispositivo,
+          <strong>atualizada automaticamente</strong> ao entrar na página, a cada 30s e quando outra aba altera o registro.
           Mostra <strong>quantas estão logadas</strong> (badge no título), <strong>quem</strong> é cada uma e <strong>de qual localidade</strong>
-          operou por último (cidade/bairro + coordenadas do GPS). O ponto 🟢 verde indica o fiscal usando o app agora;
+          operou por último (cidade/bairro + coordenadas do GPS). O ponto 🟢 verde indica presença ativa (página aberta nos últimos 2 min);
           ⚪ cinza indica quem já se logou antes mas não está ativo. O total de verificações de cada fiscal aparece à direita.
         </div>
         <div id="fiscais-lista"><span style="color:#999;font-size:.66rem;">Nenhum fiscal identificado ainda.</span></div>
@@ -975,6 +976,7 @@
     atual.nome = usuario;
     atual.plataforma = plataformaAtual;
     atual.ultima_atividade = new Date().toISOString();
+    atual.ultima_presenca = atual.ultima_atividade; // heartbeat: "está com a página aberta"
     atual.localidade = {
       cidade: cidadeAtual || (atual.localidade && atual.localidade.cidade) || '—',
       bairro: bairroAtual || (atual.localidade && atual.localidade.bairro) || '—'
@@ -999,7 +1001,10 @@
     }
     const frag = document.createDocumentFragment();
     lista.forEach(f => {
-      const online = f.nome === usuario;
+      // Online = fiscal atual da página OU presença (heartbeat) nos últimos 2 minutos
+      const presencaRecente = f.ultima_presenca &&
+        (Date.now() - new Date(f.ultima_presenca).getTime()) < 120000;
+      const online = f.nome === usuario || presencaRecente;
       const div = document.createElement('div');
       div.className = 'fiscal-item';
       const geo = f.ultima_geolocalizacao ? ' · ' + f.ultima_geolocalizacao.lat + ', ' + f.ultima_geolocalizacao.lng : '';
@@ -2177,7 +2182,20 @@
 
     if (carregarUsuario()) carregarLog();
     else setTimeout(() => mostrarModalUsuario(), 400);
-    registrarAtividadeFiscal();   // marca o fiscal como ativo e monta o painel 👥
+    // 👥 Fiscais logados: já mostra quem está registrado logo na entrada
+    renderizarFiscais();
+    registrarAtividadeFiscal();   // marca o fiscal atual como ativo
+    // Atualização automática quando OUTRA aba/aparelho (mesmo navegador)
+    // alterar o registro de fiscais
+    window.addEventListener('storage', e => {
+      if (!e || e.key === null || e.key === CHAVE_FISCAIS) renderizarFiscais();
+    });
+    // Heartbeat a cada 30s: mantém presença atualizada e re-renderiza
+    // o painel (horários, ponto verde/verde-cinza) sem intervenção
+    setInterval(() => {
+      if (usuario) registrarAtividadeFiscal();
+      else renderizarFiscais();
+    }, 30000);
 
     setTimeout(() => {
       getLocation(false, false, pos => {
