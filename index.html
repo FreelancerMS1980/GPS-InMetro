@@ -150,6 +150,17 @@
   .log-hora { color:#1a3c6e; font-weight:700; font-family:monospace; font-size:.6rem; }
   .log-loc { color:#888; font-size:.58rem; }
 
+  #panel-fiscais .panel-content { background:#f6fbf7; max-height:190px; overflow-y:auto; }
+  .fiscais-explicacao { font-size:.6rem; color:#556; line-height:1.45; margin-bottom:6px; padding:5px 7px; background:#eef7f0; border:1px solid #d5e8da; border-radius:6px; }
+  .fiscal-item { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed #dce8e0; font-size:.66rem; }
+  .fiscal-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+  .fiscal-dot.online { background:#27ae60; box-shadow:0 0 5px #27ae60; }
+  .fiscal-dot.off { background:#bbb; }
+  .fiscal-info { flex:1; min-width:0; }
+  .fiscal-nome { font-weight:700; color:#1a3c6e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fiscal-loc { color:#777; font-size:.6rem; line-height:1.4; }
+  .fiscal-badge { font-size:.55rem; background:#e8f4ea; color:#1e8449; border-radius:8px; padding:2px 7px; font-weight:700; flex-shrink:0; white-space:nowrap; }
+
   #panel-legenda .panel-content { background:#fff; display:flex; gap:14px; font-size:.68rem; padding-top:6px; padding-bottom:6px; }
   .lg { display:flex; align-items:center; gap:4px; }
   .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:2px solid rgba(0,0,0,.15); }
@@ -368,6 +379,22 @@
       </div>
     </div>
 
+    <div class="panel" id="panel-fiscais" data-panel="fiscais">
+      <div class="panel-header">
+        <span class="panel-titulo">👥 Fiscais logados <span class="badge-info" id="cont-fiscais">0</span></span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="panel-content">
+        <div class="fiscais-explicacao">
+          👥 <strong>O que é isto:</strong> lista de todas as pessoas que já se identificaram como fiscais neste dispositivo.
+          Mostra <strong>quantas estão logadas</strong> (badge no título), <strong>quem</strong> é cada uma e <strong>de qual localidade</strong>
+          operou por último (cidade/bairro + coordenadas do GPS). O ponto 🟢 verde indica o fiscal usando o app agora;
+          ⚪ cinza indica quem já se logou antes mas não está ativo. O total de verificações de cada fiscal aparece à direita.
+        </div>
+        <div id="fiscais-lista"><span style="color:#999;font-size:.66rem;">Nenhum fiscal identificado ainda.</span></div>
+      </div>
+    </div>
+
     <div id="establishment-list"></div>
   </div>
 </div>
@@ -449,8 +476,8 @@
     overlayNomes: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
     overpass: [
       'https://overpass.private.coffee/api/interpreter',
-      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.osm.jp/api/interpreter',
       'https://overpass-api.de/api/interpreter',
       'https://lz4.overpass-api.de/api/interpreter',
@@ -752,7 +779,8 @@
       resumo: {
         total_estabelecimentos: todosPOIs.length,
         total_verificados: Object.keys(verificados).length,
-        total_pendentes: todosPOIs.filter(p => !verificados[p.id]).length
+        total_pendentes: todosPOIs.filter(p => !verificados[p.id]).length,
+        total_fiscais_logados: Object.keys(lerFiscais()).length
       },
       verificacoes: Object.values(verificados).sort((a,b) => a.timestamp.localeCompare(b.timestamp)),
       pendentes: todosPOIs.filter(p => !verificados[p.id]).map(p => ({
@@ -816,6 +844,7 @@
         salvarLog();
         $('modal-user').classList.remove('show');
         registrarLog('📂 Importado: ' + totalImportado + ' verificações de "' + nomeFiscal + '"');
+        registrarAtividadeFiscal();
         toast('✅ Importado: ' + totalImportado + ' verificações de "' + nomeFiscal + '"', 'success', 6000);
         montarBairros(); renderizar();
         if (todosPOIs.length > 0) setTimeout(() => fitAll(), 500);
@@ -898,6 +927,74 @@
       const geo = ev.geolocalizacao ? ' · ' + ev.geolocalizacao.lat + ', ' + ev.geolocalizacao.lng : '';
       div.innerHTML = '<span class="log-hora">' + hora + '</span> ' + escapeHtml(ev.evento) +
         '<div class="log-loc">📍 ' + escapeHtml(ev.onde_testado.cidade + ' / ' + ev.onde_testado.bairro) + geo + '</div>';
+      frag.appendChild(div);
+    });
+    c.innerHTML = '';
+    c.appendChild(frag);
+  }
+
+  /* ==========================================================
+     FISCAIS LOGADOS (painel + persistência)
+     Mantém o registro de todas as pessoas que se identificaram
+     neste dispositivo: quem, de qual localidade e quando.
+     ========================================================== */
+  const CHAVE_FISCAIS = 'inmetro_fiscais_v1';
+  function lerFiscais() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_FISCAIS)) || {}; }
+    catch (e) { return {}; }
+  }
+  function salvarFiscais(f) {
+    try { localStorage.setItem(CHAVE_FISCAIS, JSON.stringify(f)); } catch (e) {}
+  }
+  // Chame sempre que o fiscal fizer algo relevante: atualiza o
+  // registro dele (localidade, coordenadas, contagem) e o painel.
+  function registrarAtividadeFiscal() {
+    if (!usuario) return;
+    const fiscais = lerFiscais();
+    const atual = fiscais[usuario] || {
+      nome: usuario,
+      primeira_sessao: new Date().toISOString(),
+      total_verificacoes: 0
+    };
+    atual.nome = usuario;
+    atual.plataforma = plataformaAtual;
+    atual.ultima_atividade = new Date().toISOString();
+    atual.localidade = {
+      cidade: cidadeAtual || (atual.localidade && atual.localidade.cidade) || '—',
+      bairro: bairroAtual || (atual.localidade && atual.localidade.bairro) || '—'
+    };
+    if (userLatLng) {
+      atual.ultima_geolocalizacao = { lat: +userLatLng.lat.toFixed(6), lng: +userLatLng.lng.toFixed(6) };
+    }
+    atual.total_verificacoes = Object.keys(verificados).length;
+    fiscais[usuario] = atual;
+    salvarFiscais(fiscais);
+    renderizarFiscais();
+  }
+  function renderizarFiscais() {
+    const c = $('fiscais-lista'); if (!c) return;
+    const lista = Object.values(lerFiscais())
+      .sort((a, b) => (b.ultima_atividade || '').localeCompare(a.ultima_atividade || ''));
+    const badge = $('cont-fiscais');
+    if (badge) badge.textContent = lista.length;
+    if (!lista.length) {
+      c.innerHTML = '<span style="color:#999;font-size:.66rem;">Nenhum fiscal identificado ainda.</span>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    lista.forEach(f => {
+      const online = f.nome === usuario;
+      const div = document.createElement('div');
+      div.className = 'fiscal-item';
+      const geo = f.ultima_geolocalizacao ? ' · ' + f.ultima_geolocalizacao.lat + ', ' + f.ultima_geolocalizacao.lng : '';
+      const quando = f.ultima_atividade ? new Date(f.ultima_atividade).toLocaleString('pt-BR') : '—';
+      div.innerHTML =
+        '<span class="fiscal-dot ' + (online ? 'online' : 'off') + '" title="' + (online ? 'Usando o app agora' : 'Logou antes neste dispositivo') + '"></span>' +
+        '<div class="fiscal-info">' +
+          '<div class="fiscal-nome">' + escapeHtml(f.nome) + (online ? ' 🟢 (usando agora)' : '') + '</div>' +
+          '<div class="fiscal-loc">📍 ' + escapeHtml((f.localidade && f.localidade.cidade) || '—') + ' / ' + escapeHtml((f.localidade && f.localidade.bairro) || '—') + geo + '<br>🕒 Última atividade: ' + quando + '</div>' +
+        '</div>' +
+        '<span class="fiscal-badge">✅ ' + (f.total_verificacoes || 0) + '</span>';
       frag.appendChild(div);
     });
     c.innerHTML = '';
@@ -1192,6 +1289,7 @@
     led('led-net','ok');
     console.log('[GEO] ' + fonte + ' → ' + cidade + ' / ' + bairro);
     registrarLog('🏙️ Local detectado (' + fonte + '): ' + cidade + ' / ' + bairro);
+    registrarAtividadeFiscal();
     if ((mudou || todosPOIs.length === 0) && !buscaEmAndamento) {
       if (mudou) bairrosSelecionados = {};
       iniciarCarga(cidade, lat, lng);
@@ -1479,7 +1577,10 @@
         : 'Varredura paralela: ' + totalInicial + ' células…', cidade);
       let concluidas = 0;
       const resultados = await rodarEmParalelo(cells, grid === 1 ? 1 : 3, async (cell, i) => {
-        const data = await tentarOverpass(construirQueryOverpass(cell, grid === 1 ? 30 : 20), i, grid === 1 ? 35000 : 25000, grid === 1 ? 3 : 2);
+        // Escalonamento leve evita rajada de requisições simultâneas (429/502)
+        if (grid > 1) await sleep(250 * (i % 3));
+        // Cidade inteira: corre com até 5 espelhos e 40s (é 1 requisição só)
+        const data = await tentarOverpass(construirQueryOverpass(cell, grid === 1 ? 35 : 20), i, grid === 1 ? 40000 : 25000, grid === 1 ? 5 : 2);
         concluidas++;
         atualizarProgressoBusca(4 + (concluidas / totalInicial) * 84,
           grid === 1 ? 'Consultando Overpass…' : 'Célula ' + concluidas + '/' + totalInicial + ' — ' + cidade,
@@ -1501,6 +1602,7 @@
         falhasFinais = [];
         let c2 = 0;
         const res2 = await rodarEmParalelo(cells, 4, async (cell, i) => {
+          await sleep(250 * (i % 4));
           const data = await tentarOverpass(construirQueryOverpass(cell, 20), i + 1, 25000, 2);
           c2++;
           atualizarProgressoBusca(20 + (c2 / cells.length) * 68, 'Célula ' + c2 + '/' + cells.length, pois.length + ' estabelecimentos');
@@ -1583,7 +1685,10 @@
           : '⚠️ Overpass indisponível — ' + final.length + ' POIs locais'));
       if (completo) toast('✅ ' + final.length + ' estabelecimentos em ' + cidade, 'success', 5000);
       else if (celulasOk > 0) toast('⚠️ ' + final.length + ' POIs — ' + falhasFinais.length + '/' + totalInicial + ' células falharam. Toque em 🔍 Buscar para completar.', 'warn', 8000);
-      else toast('⚠️ Servidores Overpass indisponíveis — usando ' + final.length + ' POIs (cache/lista local). Tente novamente em instantes.', 'warn', 8000);
+      else {
+        registrarLog('⚠️ Todos os espelhos Overpass falharam (possível bloqueio do navegador ou da rede)');
+        toast('⚠️ Servidores Overpass bloqueados. No Firefox, clique no escudo 🛡️ na barra de endereço e desative a proteção para esta página (ou abra no Chrome). Usando ' + final.length + ' POIs locais.', 'warn', 12000);
+      }
     } catch (err) {
       console.error('[BUSCA] Erro:', err);
       led('led-poi','err'); led('led-net','err');
@@ -1690,6 +1795,7 @@
       usuario, plataforma: plataformaAtual
     };
     salvarLog();
+    registrarAtividadeFiscal();
     registrarLog('✅ Verificado: ' + poi.nome + (d !== null ? ' (a ' + Math.round(d) + ' m)' : ' (sem GPS)'));
     renderizarChipsBairros();
     renderizar();
@@ -1907,6 +2013,7 @@
     $('modal-user').classList.remove('show');
     toast('👤 ' + n, 'success', 3000);
     registrarLog('👤 Fiscal identificado: ' + n);
+    registrarAtividadeFiscal();
     montarBairros();
     renderizar();
   }
@@ -1975,6 +2082,7 @@
 
     if (carregarUsuario()) carregarLog();
     else setTimeout(() => mostrarModalUsuario(), 400);
+    registrarAtividadeFiscal();   // marca o fiscal como ativo e monta o painel 👥
 
     setTimeout(() => {
       getLocation(false, false, pos => {
