@@ -10,7 +10,6 @@
   html, body { height:100%; width:100%; overflow:hidden; }
   body { display:flex; height:100vh; background:#f4f6f8; }
 
-  /* ============ SIDEBAR (topo fixo + scroll) ============ */
   #sidebar {
     width:430px; min-width:430px; max-width:430px;
     background:#fff; box-shadow:2px 0 8px rgba(0,0,0,.1);
@@ -28,12 +27,10 @@
   #sidebar-scroll::-webkit-scrollbar-thumb { background:#bbb; border-radius:4px; }
   #sidebar-scroll::-webkit-scrollbar-thumb:hover { background:#999; }
 
-  /* Estado colapsado: sidebar inteira desaparece */
   body.sidebar-collapsed #sidebar {
     width:0; min-width:0; max-width:0; pointer-events:none;
   }
 
-  /* ============ HEADER ============ */
   #sidebar-header { padding:12px 14px; background:#1a3c6e; color:#fff; flex-shrink:0; }
   #sidebar-header .h-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   #sidebar-header h1 { font-size:1.05rem; font-weight:600; }
@@ -51,7 +48,6 @@
   #info-cidade { padding:6px 14px; background:#0f2a4a; color:#fff; font-size:.72rem; display:flex; flex-wrap:wrap; gap:10px; flex-shrink:0; border-bottom:1px solid #1a3c6e; }
   #info-cidade strong { color:#7ec8f0; }
 
-  /* ============ MINI-CARD (sidebar colapsada) ============ */
   #mini-sidebar {
     position:absolute; top:12px; left:12px; z-index:1400;
     background:#1a3c6e; color:#fff;
@@ -76,17 +72,13 @@
     transition:background .15s;
   }
   #mini-sidebar .mi-btn:hover { background:#1e8449; }
-  #mini-sidebar .mi-status {
-    display:flex; gap:8px; margin-bottom:8px; font-size:.68rem;
-    flex-wrap:wrap;
-  }
+  #mini-sidebar .mi-status { display:flex; gap:8px; margin-bottom:8px; font-size:.68rem; flex-wrap:wrap; }
   #mini-sidebar .mi-status span { display:flex; align-items:center; gap:3px; }
   #mini-sidebar .mi-led { width:7px; height:7px; border-radius:50%; display:inline-block; background:#888; }
   #mini-sidebar .mi-led.ok   { background:#27ae60; box-shadow:0 0 5px #27ae60; }
   #mini-sidebar .mi-led.err  { background:#e74c3c; box-shadow:0 0 5px #e74c3c; }
   #mini-sidebar .mi-led.wait { background:#f1c40f; }
 
-  /* ============ BARRA DE TOGGLE DE PAINÉIS ============ */
   #toggle-bar {
     display:flex; align-items:center; justify-content:space-between;
     padding:6px 14px; background:#0a1f36; color:#fff;
@@ -103,7 +95,6 @@
   #btn-toggle-all.collapsed { background:#e67e22; }
   #btn-toggle-all.collapsed:hover { background:#d35400; }
 
-  /* ============ PAINÉIS COLAPSÁVEIS ============ */
   .panel { flex-shrink:0; border-bottom:1px solid #e0e0e0; }
   .panel-header {
     display:flex; align-items:center; justify-content:space-between;
@@ -123,7 +114,6 @@
   .panel.collapsed .panel-content { display:none; }
   .panel-content { padding:8px 14px; }
 
-  /* Painel Progresso */
   #panel-progresso .panel-content { background:#f0f7ff; padding-bottom:10px; }
   #panel-progresso .barra { height:8px; background:#d0d8e4; border-radius:4px; overflow:hidden; }
   #panel-progresso .barra-fill { height:100%; background:linear-gradient(90deg,#27ae60,#2ecc71); transition:width .4s; width:0%; }
@@ -135,7 +125,6 @@
   #panel-progresso .acoes .exportar { background:#27ae60; color:#fff; }
   #panel-progresso .acoes .limpar { background:#ecf0f1; color:#7f8c8d; }
 
-  /* Filtros */
   #panel-filtros .panel-content { background:#fafbfc; }
   .filter-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
   .filter-row label { display:block; font-size:.65rem; font-weight:600; color:#555; margin-bottom:3px; }
@@ -144,7 +133,6 @@
   .btn-buscar:hover { background:#0f2a4a; }
   .btn-buscar:disabled { background:#95a5a6; cursor:not-allowed; }
 
-  /* Bairros — sem max-height (scroll é da sidebar) */
   #panel-bairros .panel-content { background:#fff9e6; }
   .bairros-acoes { display:flex; gap:5px; margin-bottom:6px; }
   .btn-bairro { flex:1; padding:4px 6px; border:none; border-radius:4px; font-size:.62rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:3px; }
@@ -157,13 +145,11 @@
   .bairro-chip.ativo { background:#1a3c6e; color:#fff; border-color:#1a3c6e; }
   .bairro-chip .badge { font-size:.55rem; opacity:.7; }
 
-  /* Legenda */
   #panel-legenda .panel-content { background:#fff; display:flex; gap:14px; font-size:.68rem; padding-top:6px; padding-bottom:6px; }
   .lg { display:flex; align-items:center; gap:4px; }
   .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:2px solid rgba(0,0,0,.15); }
   .dot.y { background:#f1c40f; } .dot.g { background:#27ae60; }
 
-  /* Lista de POIs — sem scroll próprio (scroll é da sidebar) */
   #establishment-list { padding:0; }
   .bairro-group { margin-bottom:1px; }
   .bairro-title { padding:6px 14px; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.3px; color:#1a3c6e; background:#eef2f7; border-top:1px solid #dde3ea; border-bottom:1px solid #dde3ea; position:sticky; top:0; z-index:2; }
@@ -184,7 +170,6 @@
   .btn-verificar.perto { background:#27ae60; }
   .btn-rota-mini { font-size:.58rem; padding:2px 6px; border:none; border-radius:3px; background:#1a3c6e; color:#fff; cursor:pointer; font-weight:600; }
 
-  /* Mapa */
   #map-wrapper { flex:1; position:relative; min-width:0; min-height:0; background:#dfe6ee; }
   #map { position:absolute; top:0; left:0; right:0; bottom:0; background:#dfe6ee; z-index:1; }
   .map-btn { position:absolute; z-index:1000; border:none; border-radius:50%; color:#fff; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; font-size:1.2rem; transition:transform .15s; }
@@ -197,15 +182,38 @@
   #coords-display { position:absolute; bottom:165px; right:22px; z-index:1000; background:rgba(0,0,0,.8); color:#fff; padding:5px 10px; border-radius:5px; font-size:.65rem; font-family:monospace; display:none; white-space:nowrap; }
   #toast { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:2000; background:#1a3c6e; color:#fff; padding:10px 20px; border-radius:9px; box-shadow:0 4px 15px rgba(0,0,0,.35); font-size:.8rem; display:none; max-width:90%; text-align:center; }
   #toast.error { background:#e74c3c; } #toast.success { background:#27ae60; } #toast.warn { background:#f39c12; }
-  #loading { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2000; background:rgba(0,0,0,.85); color:#fff; padding:18px 28px; border-radius:9px; font-size:.82rem; display:none; }
-  #loading::after { content:''; display:inline-block; margin-left:8px; width:12px; height:12px; border:2px solid #fff; border-top-color:transparent; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
+
+  #loading {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:2000; background:rgba(0,0,0,.88); color:#fff;
+    padding:18px 22px 16px; border-radius:10px; font-size:.82rem;
+    display:none; min-width:280px; max-width:min(90vw,360px);
+    box-shadow:0 6px 26px rgba(0,0,0,.5);
+  }
+  #loading .ld-row { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.82rem; }
+  #loading .ld-msg { flex:1; text-align:left; }
+  #loading .ld-spinner {
+    width:14px; height:14px; flex-shrink:0;
+    border:2px solid rgba(255,255,255,.25);
+    border-top-color:#2ecc71; border-radius:50%;
+    animation:spin .7s linear infinite;
+  }
   @keyframes spin { to { transform:rotate(360deg); } }
+  #loading .ld-bar { height:10px; background:rgba(255,255,255,.18); border-radius:5px; overflow:hidden; margin-top:12px; display:none; }
+  #loading .ld-fill {
+    height:100%; width:0%;
+    background:linear-gradient(90deg,#27ae60,#2ecc71);
+    border-radius:5px; transition:width .35s ease;
+    box-shadow:0 0 8px rgba(46,204,113,.6);
+  }
+  #loading .ld-pct { margin-top:6px; text-align:center; font-size:1.1rem; font-weight:700; color:#2ecc71; letter-spacing:.5px; display:none; }
+  #loading .ld-sub { margin-top:4px; text-align:center; font-size:.68rem; opacity:.7; display:none; }
+
   #route-info { position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:1500; background:#1a3c6e; color:#fff; padding:10px 18px; border-radius:9px; box-shadow:0 4px 15px rgba(0,0,0,.35); font-size:.8rem; display:none; align-items:center; gap:14px; }
   #route-info .big { font-size:.95rem; font-weight:700; }
   #route-info button { background:rgba(255,255,255,.2); border:none; color:#fff; width:24px; height:24px; border-radius:50%; font-size:.9rem; cursor:pointer; }
   .user-dot { background:#27ae60; width:18px; height:18px; border-radius:50%; border:4px solid #fff; box-shadow:0 0 0 4px rgba(39,174,96,.3), 0 2px 8px rgba(0,0,0,.4); }
 
-  /* Modal usuário */
   #modal-user { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:5000; display:none; align-items:center; justify-content:center; }
   #modal-user.show { display:flex; }
   #modal-user .box { background:#fff; padding:26px 30px; border-radius:12px; max-width:440px; width:92%; box-shadow:0 10px 40px rgba(0,0,0,.4); }
@@ -221,7 +229,6 @@
   #modal-user .btn-importar:hover { background:#f0faf3; }
   #modal-user .aviso-import { font-size:.68rem; color:#888; margin-top:8px; text-align:center; line-height:1.4; }
 
-  /* ============ MOBILE ============ */
   @media (max-width:768px) {
     body { flex-direction:column; }
     #sidebar { width:100%; min-width:100%; max-width:100%; height:50vh; transition: height .25s ease; }
@@ -232,14 +239,14 @@
     #fit-btn { bottom:14px; right:14px; width:44px; height:44px; }
     #sat-btn { bottom:76px; right:68px; width:44px; height:44px; }
     #mini-sidebar { top:10px; left:10px; right:10px; max-width:none; }
+    #loading { min-width:220px; padding:14px 16px 12px; }
+    #loading .ld-pct { font-size:1rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ SIDEBAR ============ -->
 <div id="sidebar">
-  <!-- TOPO FIXO: header + cidade/bairro -->
   <div id="sidebar-top">
     <div id="sidebar-header">
       <div class="h-top">
@@ -258,16 +265,12 @@
     </div>
   </div>
 
-  <!-- ÁREA SCROLLÁVEL -->
   <div id="sidebar-scroll">
-
-    <!-- Toggle de todos os painéis -->
     <div id="toggle-bar">
       <span class="label">🔍 Filtros e painéis</span>
       <button id="btn-toggle-all">🔽 Ocultar tudo</button>
     </div>
 
-    <!-- PAINEL PROGRESSO -->
     <div class="panel" id="panel-progresso" data-panel="progresso">
       <div class="panel-header">
         <span class="panel-titulo">📊 Progresso <span class="badge-info" id="progresso-texto">0 / 0</span></span>
@@ -280,7 +283,6 @@
       </div>
     </div>
 
-    <!-- STATUS BAR -->
     <div id="status-bar" style="display:flex; flex-wrap:wrap; gap:8px; padding:5px 12px; background:#0a1f36; color:#fff; font-size:.65rem; flex-shrink:0;">
       <div class="st" style="display:flex;align-items:center;gap:4px;"><span class="led wait" id="led-mapa" style="width:7px;height:7px;border-radius:50%;background:#888;display:inline-block;"></span>Mapa</div>
       <div class="st" style="display:flex;align-items:center;gap:4px;"><span class="led wait" id="led-gps" style="width:7px;height:7px;border-radius:50%;background:#888;display:inline-block;"></span>GPS</div>
@@ -288,7 +290,6 @@
       <div class="st" style="display:flex;align-items:center;gap:4px;"><span class="led wait" id="led-poi" style="width:7px;height:7px;border-radius:50%;background:#888;display:inline-block;"></span>POIs</div>
     </div>
 
-    <!-- PAINEL FILTROS -->
     <div class="panel" id="panel-filtros" data-panel="filtros">
       <div class="panel-header">
         <span class="panel-titulo">🔍 Filtros</span>
@@ -308,9 +309,10 @@
               <option value="construcao">🔨 Construção/elétrica</option>
               <option value="eletro">📺 Eletro/móveis/colchões</option>
               <option value="automotivo">🚗 Autopeças/bicicletas</option>
-              <option value="farmacia">💊 Farmácias</option>
+              <option value="farmacia">💊 Farmácias/óticas</option>
               <option value="combustivel">⛽ Postos</option>
               <option value="transporte">🚕 Táxi/oficina/pneus</option>
+              <option value="diversos">🏪 Variedades/cosméticos/pet</option>
             </select>
           </div>
           <div>
@@ -322,7 +324,6 @@
       </div>
     </div>
 
-    <!-- PAINEL LEGENDA -->
     <div class="panel" id="panel-legenda" data-panel="legenda">
       <div class="panel-header">
         <span class="panel-titulo">🎨 Legenda</span>
@@ -334,7 +335,6 @@
       </div>
     </div>
 
-    <!-- PAINEL BAIRROS -->
     <div class="panel" id="panel-bairros" data-panel="bairros">
       <div class="panel-header">
         <span class="panel-titulo">🗺️ Bairros <span class="badge-info" id="cont-bairros">0 / 0</span></span>
@@ -349,13 +349,10 @@
       </div>
     </div>
 
-    <!-- LISTA DE POIs -->
     <div id="establishment-list"></div>
-
   </div>
 </div>
 
-<!-- ============ MAPA ============ -->
 <div id="map-wrapper">
   <div id="map"></div>
   <button id="gps-btn" class="map-btn" title="Minha localização">📡</button>
@@ -363,10 +360,19 @@
   <button id="fit-btn" class="map-btn" title="Ver todos">🎯</button>
   <div id="coords-display"></div>
   <div id="toast"></div>
-  <div id="loading">Buscando estabelecimentos</div>
+
+  <div id="loading">
+    <div class="ld-row">
+      <span class="ld-msg" id="loading-msg">Buscando estabelecimentos</span>
+      <span class="ld-spinner"></span>
+    </div>
+    <div class="ld-bar" id="loading-bar"><div class="ld-fill" id="loading-fill"></div></div>
+    <div class="ld-pct" id="loading-pct">0%</div>
+    <div class="ld-sub" id="loading-sub"></div>
+  </div>
+
   <div id="route-info"></div>
 
-  <!-- MINI-CARD (visível só quando sidebar colapsada) -->
   <div id="mini-sidebar">
     <div class="mi-user">👤 <strong id="mini-user">—</strong></div>
     <div class="mi-status">
@@ -382,7 +388,6 @@
   </div>
 </div>
 
-<!-- MODAL USUÁRIO -->
 <div id="modal-user">
   <div class="box">
     <h2>👤 Identificação do Fiscal</h2>
@@ -401,66 +406,169 @@
 (function() {
   'use strict';
 
+  /* ==========================================================
+     APIs
+     - Geocodificação reversa: BigDataCloud OU Photon (corrida,
+       em paralelo) → Nominatim só como último recurso.
+     - Overpass: servidor principal primeiro, espelhos como
+       reserva (rodízio + circuit-breaker). Uma única requisição
+       cobre a cidade inteira; grid paralelo só como fallback.
+     - Rotas: OSRM demo com fallback para routing.openstreetmap.de
+     ========================================================== */
   const API = {
     bigDataCloud: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
+    photon: 'https://photon.komoot.io/api/',
+    photonReverse: 'https://photon.komoot.io/reverse',
     nominatim: 'https://nominatim.openstreetmap.org/search',
-    osrm: 'https://router.project-osrm.org/route/v1/driving',
+    nominatimReverse: 'https://nominatim.openstreetmap.org/reverse',
+    osrm: [
+      'https://router.project-osrm.org/route/v1/driving',
+      'https://routing.openstreetmap.de/routed-car/route/v1/driving'
+    ],
     tilesSatelite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     tilesRuas: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
     overlayNomes: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-    photon: 'https://photon.komoot.io/api/',
     overpass: [
+      'https://overpass.private.coffee/api/interpreter',
       'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
-      'https://overpass.private.coffee/api/interpreter',
-      'https://overpass-api.de/api/interpreter'
+      'https://overpass.osm.jp/api/interpreter',
+      'https://overpass-api.de/api/interpreter',
+      'https://lz4.overpass-api.de/api/interpreter',
+      'https://z.overpass-api.de/api/interpreter'
     ]
   };
 
+  /* ==========================================================
+     Base de tags OSM
+     ========================================================== */
   const OSM_INFO = {
-    'shop=weighing_scales':      { tipo: 'Loja de Balanças',    categoria: 'balancas' },
-    'amenity=weighbridge':       { tipo: 'Balança Rodoviária',  categoria: 'balancas' },
-    'amenity=scale':             { tipo: 'Balança Pública',     categoria: 'balancas' },
-    'man_made=weighing_scale':   { tipo: 'Balança',             categoria: 'balancas' },
-    'man_made=weighting_machine':{ tipo: 'Máquina de Pesagem',  categoria: 'balancas' },
-    'amenity=weight_station':    { tipo: 'Estação de Pesagem',  categoria: 'balancas' },
-    'amenity=weigh_station':     { tipo: 'Estação de Pesagem',  categoria: 'balancas' },
-    'shop=supermarket':          { tipo: 'Supermercado',        categoria: 'alimentacao' },
-    'shop=convenience':          { tipo: 'Mercearia',           categoria: 'alimentacao' },
-    'shop=grocery':              { tipo: 'Mercearia',           categoria: 'alimentacao' },
-    'shop=bakery':               { tipo: 'Padaria',             categoria: 'alimentacao' },
-    'shop=butcher':              { tipo: 'Açougue',             categoria: 'alimentacao' },
-    'shop=seafood':              { tipo: 'Peixaria',            categoria: 'alimentacao' },
-    'amenity=marketplace':       { tipo: 'Feira Livre',         categoria: 'feiras' },
-    'shop=greengrocer':          { tipo: 'Sacolão',             categoria: 'feiras' },
-    'shop=clothes':              { tipo: 'Loja de Roupas',      categoria: 'vestuario' },
-    'shop=shoes':                { tipo: 'Calçados',            categoria: 'vestuario' },
-    'shop=houseware':            { tipo: 'Cama/Mesa/Banho',     categoria: 'vestuario' },
-    'shop=toys':                 { tipo: 'Brinquedos',          categoria: 'infantil' },
-    'shop=stationery':           { tipo: 'Papelaria',           categoria: 'infantil' },
-    'shop=doityourself':         { tipo: 'Loja de Materiais',   categoria: 'construcao' },
-    'shop=hardware':             { tipo: 'Ferragens',           categoria: 'construcao' },
-    'shop=electrical':           { tipo: 'Loja de Elétrica',    categoria: 'construcao' },
-    'shop=electronics':          { tipo: 'Eletrodomésticos',    categoria: 'eletro' },
-    'shop=appliance':            { tipo: 'Eletrodomésticos',    categoria: 'eletro' },
-    'shop=furniture':            { tipo: 'Móveis',              categoria: 'eletro' },
-    'shop=bed':                  { tipo: 'Colchões',            categoria: 'eletro' },
-    'shop=car_parts':            { tipo: 'Autopeças',           categoria: 'automotivo' },
-    'shop=bicycle':              { tipo: 'Bicicletas',          categoria: 'automotivo' },
-    'amenity=pharmacy':          { tipo: 'Farmácia',            categoria: 'farmacia' },
-    'amenity=fuel':              { tipo: 'Posto de Combustível', categoria: 'combustivel' },
-    'amenity=taxi':              { tipo: 'Táxi',                categoria: 'transporte' },
-    'shop=car_repair':           { tipo: 'Oficina',             categoria: 'transporte' },
-    'shop=tyres':                { tipo: 'Loja de Pneus',       categoria: 'transporte' }
+    // BALANÇAS
+    'shop=weighing_scales':       { tipo: 'Loja de Balanças',    categoria: 'balancas' },
+    'amenity=weighbridge':        { tipo: 'Balança Rodoviária',  categoria: 'balancas' },
+    'amenity=scale':              { tipo: 'Balança Pública',     categoria: 'balancas' },
+    'man_made=weighing_scale':    { tipo: 'Balança',             categoria: 'balancas' },
+    'man_made=weighting_machine': { tipo: 'Máquina de Pesagem',  categoria: 'balancas' },
+    'amenity=weight_station':     { tipo: 'Estação de Pesagem',  categoria: 'balancas' },
+    'amenity=weigh_station':      { tipo: 'Estação de Pesagem',  categoria: 'balancas' },
+    // ALIMENTAÇÃO
+    'shop=supermarket':           { tipo: 'Supermercado',        categoria: 'alimentacao' },
+    'shop=convenience':           { tipo: 'Mercearia',           categoria: 'alimentacao' },
+    'shop=grocery':               { tipo: 'Mercearia',           categoria: 'alimentacao' },
+    'shop=bakery':                { tipo: 'Padaria',             categoria: 'alimentacao' },
+    'shop=pastry':                { tipo: 'Confeitaria',         categoria: 'alimentacao' },
+    'shop=butcher':               { tipo: 'Açougue',             categoria: 'alimentacao' },
+    'shop=seafood':               { tipo: 'Peixaria',            categoria: 'alimentacao' },
+    'shop=deli':                  { tipo: 'Delicatessen',        categoria: 'alimentacao' },
+    'shop=cheese':                { tipo: 'Queijaria',           categoria: 'alimentacao' },
+    'shop=dairy':                 { tipo: 'Laticínios',          categoria: 'alimentacao' },
+    'shop=health_food':           { tipo: 'Loja Natural',        categoria: 'alimentacao' },
+    'shop=beverages':             { tipo: 'Bebidas',             categoria: 'alimentacao' },
+    'shop=alcohol':               { tipo: 'Bebidas Alcoólicas',  categoria: 'alimentacao' },
+    'shop=wine':                  { tipo: 'Adega',               categoria: 'alimentacao' },
+    'shop=coffee':                { tipo: 'Loja de Café',        categoria: 'alimentacao' },
+    'shop=farm':                  { tipo: 'Loja de Produtos Rurais', categoria: 'alimentacao' },
+    // FEIRAS
+    'amenity=marketplace':        { tipo: 'Feira Livre',         categoria: 'feiras' },
+    'shop=greengrocer':           { tipo: 'Sacolão',             categoria: 'feiras' },
+    'shop=farmers_market':        { tipo: 'Feira do Produtor',   categoria: 'feiras' },
+    // VESTUÁRIO
+    'shop=clothes':               { tipo: 'Loja de Roupas',      categoria: 'vestuario' },
+    'shop=fashion':               { tipo: 'Loja de Moda',        categoria: 'vestuario' },
+    'shop=shoes':                 { tipo: 'Calçados',            categoria: 'vestuario' },
+    'shop=bag':                   { tipo: 'Bolsas',              categoria: 'vestuario' },
+    'shop=leather':               { tipo: 'Couro',               categoria: 'vestuario' },
+    'shop=boutique':              { tipo: 'Boutique',            categoria: 'vestuario' },
+    'shop=houseware':             { tipo: 'Cama/Mesa/Banho',     categoria: 'vestuario' },
+    'shop=textiles':              { tipo: 'Tecidos',             categoria: 'vestuario' },
+    'shop=fabric':                { tipo: 'Tecidos',             categoria: 'vestuario' },
+    'shop=sewing':                { tipo: 'Armarinho',           categoria: 'vestuario' },
+    // INFANTIL
+    'shop=toys':                  { tipo: 'Brinquedos',          categoria: 'infantil' },
+    'shop=baby_goods':            { tipo: 'Artigos Infantis',    categoria: 'infantil' },
+    'shop=children':              { tipo: 'Loja Infantil',       categoria: 'infantil' },
+    'shop=stationery':            { tipo: 'Papelaria',           categoria: 'infantil' },
+    // CONSTRUÇÃO
+    'shop=doityourself':          { tipo: 'Loja de Materiais',   categoria: 'construcao' },
+    'shop=hardware':              { tipo: 'Ferragens',           categoria: 'construcao' },
+    'shop=electrical':            { tipo: 'Loja de Elétrica',    categoria: 'construcao' },
+    'shop=trade':                 { tipo: 'Materiais de Construção', categoria: 'construcao' },
+    'shop=paint':                 { tipo: 'Loja de Tintas',      categoria: 'construcao' },
+    'shop=tiles':                 { tipo: 'Loja de Pisos',       categoria: 'construcao' },
+    'shop=flooring':              { tipo: 'Loja de Pisos',       categoria: 'construcao' },
+    'shop=kitchen':               { tipo: 'Cozinhas Planejadas', categoria: 'construcao' },
+    'shop=bathroom_furnishing':   { tipo: 'Banheiros Planejados',categoria: 'construcao' },
+    'shop=lighting':              { tipo: 'Iluminação',          categoria: 'construcao' },
+    'shop=glaziery':              { tipo: 'Vidraçaria',          categoria: 'construcao' },
+    'shop=window_blind':          { tipo: 'Persianas',           categoria: 'construcao' },
+    'shop=tool_hire':             { tipo: 'Locadora de Ferramentas', categoria: 'construcao' },
+    'shop=garden_centre':         { tipo: 'Garden Center',       categoria: 'construcao' },
+    'shop=agrarian':              { tipo: 'Loja Agropecuária',   categoria: 'construcao' },
+    // ELETRO / MÓVEIS
+    'shop=electronics':           { tipo: 'Eletrodomésticos',    categoria: 'eletro' },
+    'shop=appliance':             { tipo: 'Eletrodomésticos',    categoria: 'eletro' },
+    'shop=hifi':                  { tipo: 'Som e Imagem',        categoria: 'eletro' },
+    'shop=computer':              { tipo: 'Informática',         categoria: 'eletro' },
+    'shop=mobile_phone':          { tipo: 'Celulares',           categoria: 'eletro' },
+    'shop=telecommunication':     { tipo: 'Telecomunicações',    categoria: 'eletro' },
+    'shop=video_games':           { tipo: 'Games',               categoria: 'eletro' },
+    'shop=furniture':             { tipo: 'Móveis',              categoria: 'eletro' },
+    'shop=interior_decoration':   { tipo: 'Decoração',           categoria: 'eletro' },
+    'shop=bed':                   { tipo: 'Colchões',            categoria: 'eletro' },
+    'shop=household_goods':       { tipo: 'Utilidades Domésticas', categoria: 'eletro' },
+    'shop=kitchenware':           { tipo: 'Utensílios de Cozinha', categoria: 'eletro' },
+    // AUTOMOTIVO
+    'shop=car_parts':             { tipo: 'Autopeças',           categoria: 'automotivo' },
+    'shop=car':                   { tipo: 'Concessionária',      categoria: 'automotivo' },
+    'shop=motorcycle':            { tipo: 'Motocicletas',        categoria: 'automotivo' },
+    'shop=bicycle':               { tipo: 'Bicicletas',          categoria: 'automotivo' },
+    'shop=tyres':                 { tipo: 'Loja de Pneus',       categoria: 'automotivo' },
+    // FARMÁCIA
+    'amenity=pharmacy':           { tipo: 'Farmácia',            categoria: 'farmacia' },
+    'shop=chemist':               { tipo: 'Drogaria',            categoria: 'farmacia' },
+    'shop=medical_supply':        { tipo: 'Materiais Médicos',   categoria: 'farmacia' },
+    'shop=optician':              { tipo: 'Ótica',               categoria: 'farmacia' },
+    'shop=hearing_aids':          { tipo: 'Aparelhos Auditivos', categoria: 'farmacia' },
+    // COMBUSTÍVEL
+    'amenity=fuel':               { tipo: 'Posto de Combustível',categoria: 'combustivel' },
+    'amenity=charging_station':   { tipo: 'Estação de Recarga',  categoria: 'combustivel' },
+    'amenity=compressed_air':     { tipo: 'Ar Comprimido',       categoria: 'combustivel' },
+    // TRANSPORTE
+    'amenity=taxi':               { tipo: 'Táxi',                categoria: 'transporte' },
+    'amenity=car_rental':         { tipo: 'Aluguel de Carros',   categoria: 'transporte' },
+    'amenity=car_wash':           { tipo: 'Lava-Jato',           categoria: 'transporte' },
+    'amenity=driving_school':     { tipo: 'Autoescola',          categoria: 'transporte' },
+    'shop=car_repair':            { tipo: 'Oficina',             categoria: 'transporte' },
+    'shop=motorcycle_repair':     { tipo: 'Oficina de Motos',    categoria: 'transporte' },
+    // DIVERSOS
+    'shop=department_store':      { tipo: 'Loja de Departamentos', categoria: 'diversos' },
+    'shop=mall':                  { tipo: 'Shopping',            categoria: 'diversos' },
+    'shop=variety_store':         { tipo: 'Variedades',          categoria: 'diversos' },
+    'shop=wholesale':             { tipo: 'Atacado',             categoria: 'diversos' },
+    'shop=sports':                { tipo: 'Artigos Esportivos',  categoria: 'diversos' },
+    'shop=pet':                   { tipo: 'Pet Shop',            categoria: 'diversos' },
+    'shop=pet_grooming':          { tipo: 'Banho e Tosa',        categoria: 'diversos' },
+    'shop=cosmetics':             { tipo: 'Cosméticos',          categoria: 'diversos' },
+    'shop=beauty':                { tipo: 'Beleza',              categoria: 'diversos' },
+    'shop=perfumery':             { tipo: 'Perfumaria',          categoria: 'diversos' },
+    'shop=jewelry':               { tipo: 'Joalheria',           categoria: 'diversos' },
+    'shop=watches':               { tipo: 'Relojoaria',          categoria: 'diversos' },
+    'shop=gift':                  { tipo: 'Presentes',           categoria: 'diversos' }
   };
 
   const ICONE_POR_TIPO = {
     'Loja de Balanças':'⚖️','Balança Rodoviária':'🛤️','Balança Pública':'⚖️','Balança':'⚖️','Máquina de Pesagem':'⚖️','Estação de Pesagem':'⚖️',
-    'Supermercado':'🛒','Mercearia':'🏪','Padaria':'🥖','Açougue':'🥩','Peixaria':'🐟',
-    'Feira Livre':'🥬','Sacolão':'🥕','Loja de Roupas':'👕','Calçados':'👟','Cama/Mesa/Banho':'🛏️',
-    'Brinquedos':'🧸','Papelaria':'📚','Loja de Materiais':'🔨','Ferragens':'🔩','Loja de Elétrica':'⚡',
-    'Eletrodomésticos':'📺','Móveis':'🪑','Colchões':'🛏️','Autopeças':'⚙️','Bicicletas':'🚲',
-    'Farmácia':'💊','Posto de Combustível':'⛽','Táxi':'🚕','Oficina':'🔧','Loja de Pneus':'🛞'
+    'Supermercado':'🛒','Mercearia':'🏪','Padaria':'🥖','Confeitaria':'🧁','Açougue':'🥩','Peixaria':'🐟','Delicatessen':'🥗','Queijaria':'🧀','Laticínios':'🥛','Loja Natural':'🌿','Bebidas':'🍷','Bebidas Alcoólicas':'🍷','Adega':'🍷','Loja de Café':'☕','Loja de Produtos Rurais':'🌾',
+    'Feira Livre':'🥬','Sacolão':'🥕','Feira do Produtor':'🥬',
+    'Loja de Roupas':'👕','Loja de Moda':'👗','Calçados':'👟','Bolsas':'👜','Couro':'🧳','Boutique':'👗','Cama/Mesa/Banho':'🛏️','Tecidos':'🧵','Armarinho':'🧵',
+    'Brinquedos':'🧸','Artigos Infantis':'🍼','Loja Infantil':'🧒','Papelaria':'📚',
+    'Loja de Materiais':'🔨','Ferragens':'🔩','Loja de Elétrica':'⚡','Materiais de Construção':'🧱','Loja de Tintas':'🎨','Loja de Pisos':'🧱','Cozinhas Planejadas':'🍳','Banheiros Planejados':'🚿','Iluminação':'💡','Vidraçaria':'🪟','Persianas':'🪟','Locadora de Ferramentas':'🔧','Garden Center':'🌱','Loja Agropecuária':'🚜',
+    'Eletrodomésticos':'📺','Som e Imagem':'🔊','Informática':'💻','Celulares':'📱','Telecomunicações':'📡','Games':'🎮','Móveis':'🪑','Decoração':'🖼️','Colchões':'🛏️','Utilidades Domésticas':'🍽️','Utensílios de Cozinha':'🍳',
+    'Autopeças':'⚙️','Concessionária':'🚗','Motocicletas':'🏍️','Bicicletas':'🚲','Loja de Pneus':'🛞',
+    'Farmácia':'💊','Drogaria':'💊','Materiais Médicos':'🩺','Ótica':'👓','Aparelhos Auditivos':'👂',
+    'Posto de Combustível':'⛽','Estação de Recarga':'🔌','Ar Comprimido':'💨',
+    'Táxi':'🚕','Aluguel de Carros':'🚙','Lava-Jato':'🧼','Autoescola':'🎓','Oficina':'🔧','Oficina de Motos':'🔧',
+    'Loja de Departamentos':'🏬','Shopping':'🏬','Variedades':'🏪','Atacado':'📦','Artigos Esportivos':'⚽','Pet Shop':'🐾','Banho e Tosa':'🐕','Cosméticos':'💄','Beleza':'💅','Perfumaria':'🌸','Joalheria':'💎','Relojoaria':'⌚','Presentes':'🎁'
   };
 
   const LISTA_CURADA_CANOAS = [
@@ -478,26 +586,41 @@
     { nome: 'Loja de Balanças Canoas', tipo: 'Loja de Balanças', categoria: 'balancas', bairro: 'Centro', lat: -29.920, lng: -51.187 }
   ];
 
+  /* ==========================================================
+     ESTADO
+     ========================================================== */
   let map = null, markersLayer = null, userMarker = null;
   let routeLine = null, destMarker = null, routeBgLine = null;
   let tileLayer = null, overlayLayer = null;
   let modoSatelite = true;
   let userLatLng = null, watchId = null;
   let cidadeAtual = null, bairroAtual = null;
-  let todosPOIs = [], bairrosSelecionados = {};
+  let todosPOIs = [], poiPorId = new Map(), bairrosSelecionados = {};
   let filtroCategoria = 'todos', filtroStatus = 'todos';
   let ultimaBuscaTimestamp = 0, ultimoNominatimCall = 0;
   let ultimaPosicaoDetectada = null, primeiraDeteccaoFeita = false;
   let buscaEmAndamento = false;
-  let debounceTimer = null;
-  const cachePOIs = new Map();
+  let detectando = false;
+  const cachePOIs = new Map();           // chave -> { pois, completo, ts }
   let usuario = null, sessaoIniciada = null, verificados = {};
   let plataformaAtual = 'desconhecida';
   let todosPaineisRecolhidos = false;
+  const falhasEndpoint = {};             // circuit-breaker por endpoint
+  const iconeCache = {};
   const $ = id => document.getElementById(id);
 
+  function definirPOIs(lista) {
+    todosPOIs = lista || [];
+    poiPorId = new Map();
+    todosPOIs.forEach(p => poiPorId.set(p.id, p));
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
   /* ==========================================================
-     PAINÉIS COLAPSÁVEIS (individuais)
+     PAINÉIS COLAPSÁVEIS
      ========================================================== */
   const CHAVE_PAINEIS = 'inmetro_paineis_v1';
   function carregarEstadoPaineis() {
@@ -526,13 +649,8 @@
     const recolhidos = document.querySelectorAll('.panel.collapsed').length;
     todosPaineisRecolhidos = (recolhidos === total);
     const btn = $('btn-toggle-all');
-    if (todosPaineisRecolhidos) {
-      btn.textContent = '🔼 Mostrar tudo';
-      btn.classList.add('collapsed');
-    } else {
-      btn.textContent = '🔽 Ocultar tudo';
-      btn.classList.remove('collapsed');
-    }
+    if (todosPaineisRecolhidos) { btn.textContent = '🔼 Mostrar tudo'; btn.classList.add('collapsed'); }
+    else { btn.textContent = '🔽 Ocultar tudo'; btn.classList.remove('collapsed'); }
   }
   function toggleAllPanels() {
     const recolher = !todosPaineisRecolhidos;
@@ -545,10 +663,9 @@
   }
 
   /* ==========================================================
-     COLAPSAR SIDEBAR INTEIRA + MINI-CARD
+     SIDEBAR INTEIRA + MINI-CARD
      ========================================================== */
   const CHAVE_SIDEBAR_COLLAPSED = 'inmetro_sidebar_collapsed';
-
   function toggleCollapseSidebar() {
     document.body.classList.toggle('sidebar-collapsed');
     const collapsed = document.body.classList.contains('sidebar-collapsed');
@@ -556,29 +673,21 @@
     if (collapsed) atualizarMiniSidebar();
     setTimeout(() => { if (map) map.invalidateSize(); }, 300);
   }
-
   function atualizarMiniSidebar() {
-    const src = { user: $('user-name'), cid: $('cidade-atual'), bai: $('bairro-atual') };
-    const dst = { user: $('mini-user'), cid: $('mini-cidade'), bai: $('mini-bairro') };
-    if (src.user && dst.user) dst.user.textContent = src.user.textContent;
-    if (src.cid && dst.cid)   dst.cid.textContent  = src.cid.textContent;
-    if (src.bai && dst.bai)   dst.bai.textContent  = src.bai.textContent;
+    const pares = [['user-name','mini-user'], ['cidade-atual','mini-cidade'], ['bairro-atual','mini-bairro']];
+    pares.forEach(([a, b]) => { const s = $(a), d = $(b); if (s && d) d.textContent = s.textContent; });
   }
-
   function iniciarSyncMiniSidebar() {
     atualizarMiniSidebar();
-    // Reconstrói LEDs do mini-card a partir dos LEDs originais (caso tenham sido setados antes)
     ['gps','net','poi'].forEach(k => {
-      const orig = $('led-' + k);
-      const mini = $('mini-led-' + k);
+      const orig = $('led-' + k), mini = $('mini-led-' + k);
       if (!orig || !mini) return;
       const bg = (orig.style.background || '').toLowerCase();
       let cls = 'wait';
-      if (bg.indexOf('27ae60') >= 0 || bg.indexOf('39, 174') >= 0 || bg.indexOf('39,174') >= 0) cls = 'ok';
-      else if (bg.indexOf('e74c3c') >= 0 || bg.indexOf('231, 76') >= 0 || bg.indexOf('231,76') >= 0) cls = 'err';
+      if (bg.indexOf('27ae60') >= 0 || bg.indexOf('39, 174') >= 0) cls = 'ok';
+      else if (bg.indexOf('e74c3c') >= 0 || bg.indexOf('231, 76') >= 0) cls = 'err';
       mini.className = 'mi-led ' + cls;
     });
-    // Mantém textos sincronizados enquanto colapsado
     setInterval(() => {
       if (document.body.classList.contains('sidebar-collapsed')) atualizarMiniSidebar();
     }, 3000);
@@ -638,7 +747,7 @@
     return gerarLog();
   }
   function baixarLog() {
-    const log = salvarLog();
+    const log = salvarLog() || gerarLog();
     const blob = new Blob([JSON.stringify(log, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -650,7 +759,7 @@
   }
   function limparVerificacoes() {
     if (!usuario || !confirm('Apagar TODAS as verificações?')) return;
-    verificados = {}; salvarLog(); renderizar(); toast('🗑️ Apagadas', 'warn');
+    verificados = {}; salvarLog(); montarBairros(); renderizar(); toast('🗑️ Apagadas', 'warn');
   }
 
   function importarJSON(file) {
@@ -660,38 +769,35 @@
         const dados = JSON.parse(evt.target.result);
         if (!dados || typeof dados !== 'object') throw new Error('JSON vazio ou inválido');
         if (!dados.verificacoes || !Array.isArray(dados.verificacoes)) throw new Error('Campo "verificacoes" ausente ou inválido');
-
         const nomeFiscal = dados.usuario || 'Fiscal Importado';
         const totalImportado = dados.verificacoes.length;
-
         salvarUsuario(nomeFiscal);
         sessaoIniciada = dados.sessao_iniciada || new Date().toISOString();
         verificados = {};
         dados.verificacoes.forEach(v => { if (v && v.id) verificados[v.id] = v; });
 
-        if (Array.isArray(dados.pendentes)) {
-          dados.pendentes.forEach(p => {
-            if (p && p.id && !todosPOIs.find(x => x.id === p.id)) {
-              todosPOIs.push({
-                id: p.id, nome: p.nome || 'Sem nome', tipo: p.tipo || '—',
-                categoria: p.categoria || 'outros', bairro: p.bairro || 'Não informado',
-                endereco: p.endereco || '—',
-                lat: p.coords?.lat || 0, lng: p.coords?.lng || 0
-              });
-            }
+        const lista = todosPOIs.slice();
+        const ids = new Set(lista.map(p => p.id));
+        const addPOI = (p, coords) => {
+          if (!p || !p.id || ids.has(p.id)) return;
+          const lat = coords && coords.lat, lng = coords && coords.lng;
+          if (!lat || !lng) return;
+          ids.add(p.id);
+          lista.push({
+            id: p.id, nome: p.nome || 'Sem nome', tipo: p.tipo || '—',
+            categoria: p.categoria || 'diversos', bairro: p.bairro || 'Não informado',
+            endereco: p.endereco || '—', lat, lng
           });
-        }
+        };
+        if (Array.isArray(dados.pendentes)) dados.pendentes.forEach(p => addPOI(p, p.coords));
+        dados.verificacoes.forEach(v => addPOI(v, v.coordenadas_estabelecimento || v.coords));
+        definirPOIs(lista);
 
         salvarLog();
         $('modal-user').classList.remove('show');
         toast('✅ Importado: ' + totalImportado + ' verificações de "' + nomeFiscal + '"', 'success', 6000);
-        console.log('[IMPORT]', nomeFiscal, '| verificações:', totalImportado);
-
-        if (todosPOIs.length > 0) {
-          montarBairros(); renderizar(); setTimeout(() => fitAll(), 500);
-        } else {
-          renderizar();
-        }
+        montarBairros(); renderizar();
+        if (todosPOIs.length > 0) setTimeout(() => fitAll(), 500);
       } catch (err) {
         console.error('[IMPORT] Erro:', err);
         alert('❌ Arquivo JSON inválido.\n\nDetalhes: ' + err.message);
@@ -702,17 +808,34 @@
   }
 
   /* ==========================================================
+     CACHE PERSISTENTE DE POIs (localStorage, 7 dias)
+     ========================================================== */
+  const CHAVE_POI_CACHE = 'inmetro_poi_cache_v2_';
+  const VALIDADE_CACHE_MS = 7 * 24 * 3600 * 1000;
+  function lerCacheLocal(chave) {
+    try {
+      const raw = localStorage.getItem(CHAVE_POI_CACHE + chave);
+      if (!raw) return null;
+      const c = JSON.parse(raw);
+      if (!c || !Array.isArray(c.pois) || !c.pois.length) return null;
+      if (Date.now() - (c.ts || 0) > VALIDADE_CACHE_MS) return null;
+      return c;
+    } catch (e) { return null; }
+  }
+  function salvarCacheLocal(chave, obj) {
+    try { localStorage.setItem(CHAVE_POI_CACHE + chave, JSON.stringify(obj)); }
+    catch (e) { console.warn('[CACHE] não foi possível salvar:', e.message); }
+  }
+
+  /* ==========================================================
      UTILITÁRIOS
      ========================================================== */
   function led(id, state) {
     const el = $(id); if (!el) return;
     el.style.cssText = 'width:7px;height:7px;border-radius:50%;display:inline-block;background:' +
       (state === 'ok' ? '#27ae60' : state === 'err' ? '#e74c3c' : '#f1c40f');
-    // Espelha no mini-card imediatamente
     const miniEl = document.getElementById('mini-' + id);
-    if (miniEl) {
-      miniEl.className = 'mi-led ' + (state === 'ok' ? 'ok' : state === 'err' ? 'err' : 'wait');
-    }
+    if (miniEl) miniEl.className = 'mi-led ' + (state === 'ok' ? 'ok' : state === 'err' ? 'err' : 'wait');
   }
   let toastTimer = null;
   function toast(msg, type, dur) {
@@ -721,11 +844,37 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, dur || 4500);
   }
-  function showLoading(show, msg) {
+
+  function showLoading(show, msg, opts) {
+    opts = opts || {};
     const el = $('loading');
-    if (msg && el.firstChild) el.firstChild.textContent = msg + ' ';
+    if (!el) return;
     el.style.display = show ? 'block' : 'none';
+    if (!show) return;
+    const msgEl = $('loading-msg'), barEl = $('loading-bar'), fillEl = $('loading-fill'),
+          pctEl = $('loading-pct'), subEl = $('loading-sub');
+    if (msg && msgEl) msgEl.textContent = msg;
+    if (subEl) { subEl.style.display = 'none'; subEl.textContent = ''; }
+    if (opts.progress !== undefined) {
+      if (barEl) barEl.style.display = 'block';
+      if (pctEl) pctEl.style.display = 'block';
+      const pct = Math.max(0, Math.min(100, Math.round(opts.progress)));
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    } else {
+      if (barEl) barEl.style.display = 'none';
+      if (pctEl) pctEl.style.display = 'none';
+    }
   }
+  function atualizarProgressoBusca(pct, msg, sub) {
+    const msgEl = $('loading-msg'), fillEl = $('loading-fill'), pctEl = $('loading-pct'), subEl = $('loading-sub');
+    if (msg && msgEl) msgEl.textContent = msg;
+    const v = Math.max(0, Math.min(100, Math.round(pct)));
+    if (fillEl) fillEl.style.width = v + '%';
+    if (pctEl) pctEl.textContent = v + '%';
+    if (subEl && sub !== undefined) { subEl.textContent = sub; subEl.style.display = sub ? 'block' : 'none'; }
+  }
+
   function normalizar(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
   function distanciaMetros(lat1, lng1, lat2, lng2) {
     const R = 6371000;
@@ -739,29 +888,88 @@
     try { return await fetch(url, { ...opts, signal: c.signal }); }
     finally { clearTimeout(t); }
   }
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // Executa fn(item, i) com no máximo `limite` chamadas em paralelo.
+  // Retorna resultados na ordem original (null onde falhou).
+  async function rodarEmParalelo(itens, limite, fn) {
+    const resultados = new Array(itens.length).fill(null);
+    let proximo = 0;
+    const workers = Array.from({ length: Math.min(limite, itens.length) }, async () => {
+      while (true) {
+        const i = proximo++;
+        if (i >= itens.length) break;
+        try { resultados[i] = await fn(itens[i], i); }
+        catch (e) { resultados[i] = null; }
+      }
+    });
+    await Promise.all(workers);
+    return resultados;
+  }
 
   /* ==========================================================
-     BBOX DA CIDADE
+     GRID DO BBOX
      ========================================================== */
+  function dividirBBox(bboxStr, n) {
+    const p = bboxStr.split(',').map(Number);
+    const latS = p[0], lngW = p[1], latN = p[2], lngE = p[3];
+    const dLat = (latN - latS) / n, dLng = (lngE - lngW) / n;
+    const cells = [];
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        const s = latS + i * dLat, w = lngW + j * dLng;
+        cells.push(s.toFixed(6) + ',' + w.toFixed(6) + ',' + (s + dLat).toFixed(6) + ',' + (w + dLng).toFixed(6));
+      }
+    }
+    return cells;
+  }
+  function escolherGrid(bboxStr) {
+    const p = bboxStr.split(',').map(Number);
+    const area = (p[2] - p[0]) * (p[3] - p[1]);
+    if (area < 0.06) return 1;    // cidade inteira em UMA requisição (Canoas ~0.016)
+    if (area < 0.012) return 3;
+    if (area < 0.04)  return 4;
+    if (area < 0.12)  return 5;
+    return 6;
+  }
+
   async function obterBBoxCidade(cidade, latFallback, lngFallback) {
+    // 1) Nominatim
     try {
       const url = API.nominatim + '?q=' + encodeURIComponent(cidade + ', Brasil') + '&format=json&limit=1&countrycodes=br';
-      console.log('[BBOX] Consultando:', cidade);
-      const r = await fetchComTimeout(url, { method:'GET', headers:{'Accept':'application/json'} }, 12000);
+      const r = await fetchComTimeout(url, { method:'GET', headers:{'Accept':'application/json'} }, 10000);
       if (r.ok) {
         const data = await r.json();
         if (data && data[0] && data[0].boundingbox) {
           const [latS, latN, lngW, lngE] = data[0].boundingbox.map(Number);
           if (latN > latS && lngE > lngW && (latN-latS) < 3 && (lngE-lngW) < 3) {
-            console.log('[BBOX] ✓', cidade, '→', latS, lngW, latN, lngE);
+            console.log('[BBOX] ✓ Nominatim', cidade);
             return { bbox: `${latS},${lngW},${latN},${lngE}`, fonte: 'Nominatim (' + cidade + ')' };
           }
         }
       }
     } catch(e) { console.warn('[BBOX] Nominatim falhou:', e.message); }
-    const delta = 0.27;
-    console.log('[BBOX] ⚠️ Fallback ±30km');
-    return { bbox: `${latFallback-delta},${lngFallback-delta},${latFallback+delta},${lngFallback+delta}`, fonte: 'Fallback ±30km' };
+    // 2) Photon (busca por nome — devolve extent da cidade)
+    try {
+      const url = API.photon + '?q=' + encodeURIComponent(cidade + ', Brasil') + '&limit=1&lang=pt';
+      const r = await fetchComTimeout(url, { method:'GET' }, 8000);
+      if (r.ok) {
+        const data = await r.json();
+        const f = data && data.features && data.features[0];
+        const ext = f && f.properties && f.properties.extent; // [minLon, maxLat, maxLon, minLat]
+        if (ext && ext.length === 4) {
+          const minLon = ext[0], maxLat = ext[1], maxLon = ext[2], minLat = ext[3];
+          if (maxLat > minLat && maxLon > minLon) {
+            console.log('[BBOX] ✓ Photon', cidade);
+            return { bbox: `${minLat},${minLon},${maxLat},${maxLon}`, fonte: 'Photon (' + cidade + ')' };
+          }
+        }
+      }
+    } catch(e) { console.warn('[BBOX] Photon falhou:', e.message); }
+    // 3) Fallback ±15km ao redor do GPS
+    const d = 0.15;
+    console.log('[BBOX] ⚠️ Fallback ±15km');
+    return { bbox: `${latFallback-d},${lngFallback-d},${latFallback+d},${lngFallback+d}`, fonte: 'Fallback ±15km' };
   }
 
   /* ==========================================================
@@ -771,7 +979,7 @@
     map = L.map('map', { center: [-29.928,-51.189], zoom: 13, zoomControl: true, preferCanvas: true, worldCopyJump: true });
     tileLayer = L.tileLayer(API.tilesSatelite, { maxZoom: 19, attribution: 'Tiles © Esri', crossOrigin: true }).addTo(map);
     overlayLayer = L.tileLayer(API.overlayNomes, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Labels © Esri', crossOrigin: true, opacity: 0.9 }).addTo(map);
-    tileLayer.on('load', () => { led('led-mapa','ok'); led('led-net','ok'); });
+    tileLayer.on('load', () => led('led-mapa','ok'));
     markersLayer = L.featureGroup().addTo(map);
     [100,300,800,1500,2500].forEach(ms => setTimeout(() => { if (map) map.invalidateSize(); }, ms));
     if (window.ResizeObserver) new ResizeObserver(() => { if (map) map.invalidateSize(); }).observe($('map-wrapper'));
@@ -794,13 +1002,16 @@
   }
 
   function criarIcone(status) {
-    const cor = status === 'verificado' ? '#27ae60' : '#f1c40f';
-    const borda = status === 'verificado' ? '#1e8449' : '#b7950b';
-    return L.divIcon({
+    const k = status === 'verificado' ? 'verificado' : 'pendente';
+    if (iconeCache[k]) return iconeCache[k];
+    const cor = k === 'verificado' ? '#27ae60' : '#f1c40f';
+    const borda = k === 'verificado' ? '#1e8449' : '#b7950b';
+    iconeCache[k] = L.divIcon({
       className: 'custom-marker',
       html: '<div style="background:'+cor+';width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid '+borda+';box-shadow:0 2px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:10px;color:#fff;font-weight:bold;">⚖</span></div>',
       iconSize:[26,26], iconAnchor:[13,26], popupAnchor:[0,-26]
     });
+    return iconeCache[k];
   }
 
   /* ==========================================================
@@ -830,10 +1041,12 @@
 
   function atualizarUserMarker() {
     if (!userLatLng || !map) return;
-    const icon = L.divIcon({ className:'user-marker', html:'<div class="user-dot"></div>', iconSize:[18,18], iconAnchor:[9,9] });
     if (userMarker) userMarker.setLatLng([userLatLng.lat, userLatLng.lng]);
-    else userMarker = L.marker([userLatLng.lat, userLatLng.lng], { icon, zIndexOffset: 1000 }).addTo(map);
-    userMarker.bindPopup('📍 Você está aqui');
+    else {
+      const icon = L.divIcon({ className:'user-marker', html:'<div class="user-dot"></div>', iconSize:[18,18], iconAnchor:[9,9] });
+      userMarker = L.marker([userLatLng.lat, userLatLng.lng], { icon, zIndexOffset: 1000 }).addTo(map);
+      userMarker.bindPopup('📍 Você está aqui');
+    }
     const cd = $('coords-display');
     cd.style.display = 'block';
     cd.textContent = 'Lat: ' + userLatLng.lat.toFixed(5) + ' | Lng: ' + userLatLng.lng.toFixed(5);
@@ -859,7 +1072,7 @@
   function extrairCidadeBairroBDC(data) {
     const isMetro = s => /regi[aã]o metropolitana|metropolitan|regi[aã]o geogr[aá]fica/i.test(s || '');
     let cidade = null, bairro = null;
-    if (data.localityInfo?.administrative) {
+    if (data.localityInfo && data.localityInfo.administrative) {
       for (const item of data.localityInfo.administrative) {
         const nome = (item.name || '').trim(); if (!nome) continue;
         const lvl = item.adminLevel || 0;
@@ -869,101 +1082,251 @@
     }
     if (!cidade) {
       const c = [data.city, data.locality, data.principalSubdivision].filter(Boolean);
-      cidade = c.find(x => !isMetro(x)) || c[0] || 'Desconhecida';
+      cidade = c.find(x => !isMetro(x)) || c[0] || null;
     }
+    if (!cidade) return null;
     if (!bairro && data.locality && normalizar(data.locality) !== normalizar(cidade)) bairro = data.locality;
     if (!bairro || normalizar(bairro) === normalizar(cidade)) bairro = 'Centro';
     return { cidade, bairro };
   }
 
+  // Photon reverse: mais rápido que Nominatim e sem limite rígido
+  async function reversePhoton(lat, lng) {
+    try {
+      const url = API.photonReverse + '?lat=' + lat + '&lon=' + lng + '&lang=pt';
+      const r = await fetchComTimeout(url, { method: 'GET' }, 8000);
+      if (!r.ok) return null;
+      const d = await r.json();
+      const f = d && d.features && d.features[0];
+      if (!f) return null;
+      const p = f.properties || {};
+      const cidade = p.city || p.county || p.locality || p.state;
+      const bairro = p.district || p.suburb || p.city_district || p.quarter || p.locality || 'Centro';
+      if (!cidade) return null;
+      return { cidade, bairro: normalizar(bairro) === normalizar(cidade) ? 'Centro' : bairro };
+    } catch (e) { console.warn('[PHOTON-REV] falhou:', e.message); return null; }
+  }
+
+  async function reverseNominatim(lat, lng) {
+    try {
+      const url = API.nominatimReverse + '?lat=' + lat + '&lon=' + lng + '&format=json&zoom=14&addressdetails=1&accept-language=pt-BR';
+      const r = await fetchComTimeout(url, { method: 'GET', headers: { 'Accept': 'application/json' } }, 10000);
+      if (!r.ok) return null;
+      const d = await r.json();
+      const addr = (d && d.address) || {};
+      const cidade = addr.city || addr.town || addr.village || addr.municipality || addr.county;
+      const bairro = addr.suburb || addr.neighbourhood || addr.city_district || addr.quarter || 'Centro';
+      if (!cidade) return null;
+      return { cidade, bairro };
+    } catch (e) { console.warn('[NOM-REV] falhou:', e.message); return null; }
+  }
+
+  // Aplica cidade/bairro e dispara a carga de POIs se necessário
+  function aplicarCidade(cidade, bairro, fonte, lat, lng) {
+    const mudou = normalizar(cidade) !== normalizar(cidadeAtual || '');
+    cidadeAtual = cidade;
+    bairroAtual = bairro;
+    $('cidade-atual').textContent = cidadeAtual;
+    $('bairro-atual').textContent = bairroAtual;
+    led('led-net','ok');
+    console.log('[GEO] ' + fonte + ' → ' + cidade + ' / ' + bairro);
+    if ((mudou || todosPOIs.length === 0) && !buscaEmAndamento) {
+      if (mudou) bairrosSelecionados = {};
+      iniciarCarga(cidade, lat, lng);
+    }
+  }
+
   async function detectarCidadeEBairro(lat, lng) {
+    if (detectando) return;
     const agora = Date.now();
     const tempoOk = (agora - ultimoNominatimCall) > 15000;
-    let moveuOk = false;
-    if (!ultimaPosicaoDetectada) moveuOk = true;
-    else if (distanciaMetros(ultimaPosicaoDetectada.lat, ultimaPosicaoDetectada.lng, lat, lng) > 500) moveuOk = true;
-    if (!primeiraDeteccaoFeita || tempoOk || moveuOk) {
-      ultimoNominatimCall = agora;
-      ultimaPosicaoDetectada = { lat, lng };
-      primeiraDeteccaoFeita = true;
-    } else return;
+    const moveuOk = !ultimaPosicaoDetectada ||
+      distanciaMetros(ultimaPosicaoDetectada.lat, ultimaPosicaoDetectada.lng, lat, lng) > 500;
+    if (!(!primeiraDeteccaoFeita || tempoOk || moveuOk)) return;
+
+    detectando = true;
+    ultimoNominatimCall = agora;
+    ultimaPosicaoDetectada = { lat, lng };
+    primeiraDeteccaoFeita = true;
+
     try {
-      const resp = await fetchComTimeout(API.bigDataCloud + '?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=pt', { method:'GET' }, 12000);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      const { cidade, bairro } = extrairCidadeBairroBDC(data);
-      bairroAtual = bairro;
-      $('bairro-atual').textContent = bairroAtual;
-      const mudou = normalizar(cidade) !== normalizar(cidadeAtual || '');
-      cidadeAtual = cidade;
-      $('cidade-atual').textContent = cidade;
-      if (mudou) {
-        const chave = normalizar(cidade);
-        if (cachePOIs.has(chave)) {
-          todosPOIs = cachePOIs.get(chave);
-          montarBairros(); renderizar(); setTimeout(fitAll, 400);
-          led('led-poi','ok');
-          toast('✅ ' + todosPOIs.length + ' (cache)', 'success', 4000);
-        } else {
-          toast('🏙️ ' + cidade + ' — varrendo todos os bairros…', '', 4000);
-          bairrosSelecionados = {};
-          await buscarPOIsDaCidade(cidade, lat, lng);
-        }
+      // BDC e Photon correm em paralelo: vence quem responder primeiro
+      const bdcP = (async () => {
+        try {
+          const resp = await fetchComTimeout(API.bigDataCloud + '?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=pt', { method:'GET' }, 8000);
+          if (resp.ok) {
+            const res = extrairCidadeBairroBDC(await resp.json());
+            if (res) return { res, fonte: 'BDC' };
+          }
+        } catch (err) { console.warn('[BDC] falhou:', err.message); }
+        return null;
+      })();
+      const photonP = reversePhoton(lat, lng).then(r => r ? { res: r, fonte: 'Photon' } : null);
+      const vencedor = await Promise.race([bdcP, photonP]);
+      let res = vencedor && vencedor.res, fonte = vencedor && vencedor.fonte;
+
+      if (!res) { res = await reverseNominatim(lat, lng); fonte = 'Nominatim'; }
+      if (!res) {
+        led('led-net','err');
+        ultimoNominatimCall = 0;   // permite nova tentativa no próximo tick do GPS
+        return;
       }
-    } catch (err) {
-      led('led-net','err');
-      console.warn('[BDC] falhou:', err.message);
+      aplicarCidade(res.cidade, res.bairro, fonte, lat, lng);
+    } finally {
+      detectando = false;
     }
   }
 
   /* ==========================================================
-     BUSCA — Overpass + Photon + lista curada
+     OVERPASS
      ========================================================== */
-  async function tentarOverpass(query) {
-    for (const endpoint of API.overpass) {
-      const target = endpoint + '?data=' + encodeURIComponent(query);
-      try {
-        console.log('[OVERPASS] Tentando', endpoint);
-        const r = await fetchComTimeout(target, { method: 'GET', headers: { 'Accept': 'application/json' } }, 50000);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const j = await r.json();
-        if (j && j.elements) { console.log('[OVERPASS] ✓ OK em', endpoint); return j; }
-        throw new Error('Sem elements');
-      } catch (e) { console.warn('[OVERPASS] ✗', endpoint, e.message); }
+  function construirQueryOverpass(bbox, timeoutSeg) {
+    // Igualdade exata (nwr["chave"="valor"]) em vez de regex:
+    // o Overpass resolve por índice direto, ordens de magnitude
+    // mais rápido que ["chave"~"^(a|b|c)$"] com dezenas de valores.
+    const parts = [];
+    for (const combo of Object.keys(OSM_INFO)) {
+      const eq = combo.indexOf('=');
+      const key = combo.slice(0, eq), val = combo.slice(eq + 1);
+      parts.push('nwr["' + key + '"="' + val + '"](' + bbox + ');');
     }
-    return null;
+    return '[out:json][timeout:' + (timeoutSeg || 60) + '];(\n' + parts.join('\n') + '\n);out center tags qt;';
   }
 
+  function resetarFalhasEndpoints() { API.overpass.forEach(e => { falhasEndpoint[e] = 0; }); }
+
+  // Uma tentativa num endpoint; o aborte do "pai" cancela a requisição
+  async function tentarEndpoint(endpoint, query, timeoutMs, ctrlPai) {
+    const c = new AbortController();
+    const aoAbortar = () => c.abort();
+    if (ctrlPai) ctrlPai.signal.addEventListener('abort', aoAbortar);
+    const t = setTimeout(() => c.abort(), timeoutMs);
+    try {
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(query),
+        signal: c.signal
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (!j || !Array.isArray(j.elements)) throw new Error('Resposta sem elements');
+      if (j.remark && /error|timed out|out of memory/i.test(j.remark)) throw new Error('remark: ' + j.remark);
+      return j;
+    } finally {
+      clearTimeout(t);
+      if (ctrlPai) ctrlPai.signal.removeEventListener('abort', aoAbortar);
+    }
+  }
+
+  // Corrida entre espelhos: a MESMA consulta é disparada em até 3
+  // servidores SIMULTANEAMENTE e vale a primeira resposta válida
+  // (os demais são abortados na hora). Quem falha entra no
+  // circuit-breaker (descartado após 3 falhas).
+  async function tentarOverpass(query, indiceInicial, timeoutMs, paralelos) {
+    const n = API.overpass.length;
+    const maxPar = paralelos || 3;
+    const candidatos = [];
+    for (let k = 0; k < n && candidatos.length < maxPar; k++) {
+      const endpoint = API.overpass[(indiceInicial + k) % n];
+      if ((falhasEndpoint[endpoint] || 0) >= 3) continue;
+      candidatos.push(endpoint);
+    }
+    if (!candidatos.length) return null;
+    const ctrl = new AbortController();
+    let venceu = false;
+    try {
+      return await Promise.any(candidatos.map(async endpoint => {
+        try {
+          const j = await tentarEndpoint(endpoint, query, timeoutMs || 35000, ctrl);
+          if (venceu) throw new Error('outro espelho venceu');
+          venceu = true;
+          ctrl.abort(); // cancela as tentativas restantes imediatamente
+          falhasEndpoint[endpoint] = 0;
+          console.log('[OVERPASS] ✓', endpoint, '→', j.elements.length, 'elements');
+          return j;
+        } catch (e) {
+          // AbortError causado pelo vencedor NÃO conta como falha do endpoint
+          if (!(venceu && e.name === 'AbortError')) {
+            falhasEndpoint[endpoint] = (falhasEndpoint[endpoint] || 0) + 1;
+            console.warn('[OVERPASS] ✗', endpoint, e.message);
+          }
+          throw e;
+        }
+      }));
+    } catch (e) {
+      return null; // todos os espelhos falharam
+    }
+  }
+
+  function processarElementsOverpass(elements) {
+    const out = [];
+    elements.forEach(el => {
+      const tags = el.tags || {};
+      const lat = el.lat || (el.center && el.center.lat);
+      const lng = el.lon || (el.center && el.center.lon);
+      if (!lat || !lng) return;
+      let info = null;
+      for (const key of ['shop', 'amenity', 'man_made']) {
+        if (!tags[key]) continue;
+        for (const v of String(tags[key]).split(';')) {
+          const combo = key + '=' + v.trim();
+          if (OSM_INFO[combo]) { info = OSM_INFO[combo]; break; }
+        }
+        if (info) break;
+      }
+      if (!info) return;
+      const nomeReal = tags.name || tags['name:pt'] || tags.brand || tags.operator;
+      out.push({
+        id: el.type + '_' + el.id,
+        nome: nomeReal || (info.tipo + ' (sem nome)'),
+        semNome: !nomeReal,
+        tipo: info.tipo, categoria: info.categoria,
+        bairro: tags['addr:suburb'] || tags['addr:district'] || tags['addr:neighbourhood'] || tags['addr:quarter'] || 'Não informado',
+        endereco: [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(', ') || 'Endereço não informado',
+        lat, lng
+      });
+    });
+    return out;
+  }
+
+  /* ==========================================================
+     PHOTON (fallback — quando o Overpass não responde)
+     ========================================================== */
   async function buscarViaPhoton(latRef, lngRef) {
     const termos = [
-      { q: 'posto de combustível', tipo: 'Posto de Combustível', cat: 'combustivel' },
       { q: 'supermercado', tipo: 'Supermercado', cat: 'alimentacao' },
-      { q: 'balança', tipo: 'Loja de Balanças', cat: 'balancas' },
-      { q: 'farmácia', tipo: 'Farmácia', cat: 'farmacia' }
+      { q: 'padaria', tipo: 'Padaria', cat: 'alimentacao' },
+      { q: 'açougue', tipo: 'Açougue', cat: 'alimentacao' },
+      { q: 'posto de combustível', tipo: 'Posto de Combustível', cat: 'combustivel' },
+      { q: 'farmácia', tipo: 'Farmácia', cat: 'farmacia' },
+      { q: 'loja de roupas', tipo: 'Loja de Roupas', cat: 'vestuario' },
+      { q: 'material de construção', tipo: 'Loja de Materiais', cat: 'construcao' },
+      { q: 'pet shop', tipo: 'Pet Shop', cat: 'diversos' },
+      { q: 'balança', tipo: 'Loja de Balanças', cat: 'balancas' }
     ];
+    // Todos os termos em paralelo (Photon aguenta bem)
+    const resultados = await Promise.allSettled(termos.map(async t => {
+      const url = API.photon + '?q=' + encodeURIComponent(t.q) + '&lat=' + latRef + '&lon=' + lngRef + '&limit=50&lang=pt';
+      const r = await fetchComTimeout(url, { method: 'GET' }, 9000);
+      if (!r.ok) return [];
+      const data = await r.json();
+      return (data.features || []).map(f => {
+        const p = f.properties || {};
+        const c = f.geometry && f.geometry.coordinates;
+        if (!c || c.length < 2) return null;
+        return {
+          id: 'photon_' + (p.osm_id || (c[1].toFixed(5) + '_' + c[0].toFixed(5))),
+          nome: p.name || p.street || t.tipo,
+          tipo: t.tipo, categoria: t.cat,
+          bairro: p.district || p.city_district || p.suburb || 'Não informado',
+          lat: c[1], lng: c[0],
+          endereco: ((p.street || '') + (p.housenumber ? ', ' + p.housenumber : '')) || 'Endereço não informado'
+        };
+      }).filter(Boolean);
+    }));
     const out = [];
-    for (const t of termos) {
-      try {
-        const url = API.photon + '?q=' + encodeURIComponent(t.q) + '&lat=' + latRef + '&lon=' + lngRef + '&limit=50&lang=pt';
-        const r = await fetchComTimeout(url, { method: 'GET' }, 12000);
-        if (!r.ok) continue;
-        const data = await r.json();
-        if (data.features) data.features.forEach(f => {
-          const p = f.properties || {};
-          const c = f.geometry?.coordinates;
-          if (!c || c.length < 2) return;
-          const nome = p.name || p.street || t.tipo;
-          const bairro = p.district || p.city_district || p.suburb || 'Não informado';
-          out.push({
-            id: 'photon_' + (p.osm_id || Math.random()),
-            nome, tipo: t.tipo, categoria: t.cat, bairro,
-            lat: c[1], lng: c[0],
-            endereco: (p.street || '') + (p.housenumber ? ', ' + p.housenumber : '') || 'Endereço não informado'
-          });
-        });
-        await new Promise(r => setTimeout(r, 300));
-      } catch (e) { console.warn('[PHOTON]', t.q, e.message); }
-    }
+    resultados.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) out.push(...r.value); });
     return out;
   }
 
@@ -974,100 +1337,193 @@
       .map(p => ({ ...p, id: 'curado_' + normalizar(p.nome).replace(/\s+/g, '_') }));
   }
 
+  // Deduplicação O(n): por id e por (nome normalizado + proximidade 150 m)
+  function deduplicar(lista) {
+    const ids = new Set();
+    const porNome = new Map();
+    const out = [];
+    for (const p of lista) {
+      if (ids.has(p.id)) continue;
+      if (!p.semNome) {
+        const n = normalizar(p.nome);
+        const arr = porNome.get(n);
+        if (arr && arr.some(d => distanciaMetros(d.lat, d.lng, p.lat, p.lng) < 150)) continue;
+        if (arr) arr.push(p); else porNome.set(n, [p]);
+      }
+      ids.add(p.id);
+      out.push(p);
+    }
+    return out;
+  }
+
+  /* ==========================================================
+     CARGA DE POIs (cache → busca)
+     ========================================================== */
+  function aplicarListaPOIs(lista, rotuloOrigem) {
+    definirPOIs(lista);
+    montarBairros();
+    renderizar();
+    setTimeout(fitAll, 400);
+    led('led-poi', 'ok');
+    toast('✅ ' + todosPOIs.length + ' estabelecimentos' + (rotuloOrigem ? ' (' + rotuloOrigem + ')' : ''), 'success', 4000);
+  }
+
+  async function iniciarCarga(cidade, lat, lng) {
+    const chave = normalizar(cidade);
+    let cache = cachePOIs.get(chave) || null;
+    if (!cache) {
+      const salvo = lerCacheLocal(chave);
+      if (salvo) { cache = salvo; cachePOIs.set(chave, salvo); }
+    }
+    if (cache) {
+      aplicarListaPOIs(cache.pois, cache.completo ? 'cache' : 'cache parcial');
+      if (cache.completo) return;
+      toast('📦 Cache parcial — completando varredura…', 'warn', 3500);
+    }
+    await buscarPOIsDaCidade(cidade, lat, lng);
+  }
+
+  /* ==========================================================
+     BUSCA PRINCIPAL — 1 requisição cobre a cidade inteira;
+     grid PARALELO só para cidades grandes ou se aquela falhar
+     ========================================================== */
   async function buscarPOIsDaCidade(cidade, latRef, lngRef) {
     if (buscaEmAndamento) { toast('⏳ Busca em andamento', 'warn', 2500); return; }
-    const agora = Date.now();
-    if (agora - ultimaBuscaTimestamp < 8000) { toast('⏳ Aguarde 8s', 'warn', 2500); return; }
-    ultimaBuscaTimestamp = agora;
     buscaEmAndamento = true;
-    showLoading(true, 'Varrendo cidade');
+    ultimaBuscaTimestamp = Date.now();
+    resetarFalhasEndpoints();
+
+    const chave = normalizar(cidade);
+    const anterior = cachePOIs.get(chave) || lerCacheLocal(chave);
+
+    showLoading(true, 'Preparando varredura', { progress: 0 });
     led('led-poi','wait'); led('led-net','wait');
 
     try {
+      atualizarProgressoBusca(2, 'Obtendo limites da cidade…', '');
       const bboxInfo = await obterBBoxCidade(cidade, latRef, lngRef);
-      const bbox = bboxInfo.bbox;
-      console.log('[BUSCA] BBOX:', bboxInfo.fonte, '→', bbox);
+      let grid = escolherGrid(bboxInfo.bbox);
+      let cells = dividirBBox(bboxInfo.bbox, grid);
 
-      const filtros = Object.keys(OSM_INFO).map(tag => {
-        const [k,v] = tag.split('=');
-        return 'nwr["'+k+'"="'+v+'"]('+bbox+');';
-      }).join('\n');
-      const query = `[out:json][timeout:90];(\n${filtros}\n);out center tags;`;
-
-      console.log('[BUSCA] Camada 1: Overpass');
-      let data = await tentarOverpass(query);
       let pois = [];
+      let falhasFinais = [];
+      let celulasOk = 0;
+      const totalInicial = cells.length;
 
-      if (data && data.elements && data.elements.length > 0) {
-        pois = data.elements.map(el => {
-          const tags = el.tags || {};
-          const lat = el.lat || (el.center && el.center.lat);
-          const lng = el.lon || (el.center && el.center.lon);
-          if (!lat || !lng) return null;
-          let info = null;
-          for (const [k,v] of Object.entries(tags)) { if (OSM_INFO[k+'='+v]) { info = OSM_INFO[k+'='+v]; break; } }
-          if (!info) return null;
-          const bairro = tags['addr:suburb'] || tags['addr:district'] || tags['addr:neighbourhood'] || tags['addr:quarter'] || 'Não informado';
-          const nome = tags.name || tags.brand || (info.tipo + ' sem nome');
-          const endereco = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(', ') || 'Endereço não informado';
-          return { id: el.type + '_' + el.id, nome, tipo: info.tipo, categoria: info.categoria, bairro, lat, lng, endereco };
-        }).filter(Boolean);
-        console.log('[BUSCA] Camada 1 ✓:', pois.length, 'POIs');
+      // ---------- 1ª PASSADA (2% → 88%) ----------
+      atualizarProgressoBusca(4, grid === 1
+        ? 'Consultando Overpass — cidade inteira em 1 requisição…'
+        : 'Varredura paralela: ' + totalInicial + ' células…', cidade);
+      let concluidas = 0;
+      const resultados = await rodarEmParalelo(cells, grid === 1 ? 1 : 3, async (cell, i) => {
+        const data = await tentarOverpass(construirQueryOverpass(cell, grid === 1 ? 30 : 20), i, grid === 1 ? 35000 : 25000, grid === 1 ? 3 : 2);
+        concluidas++;
+        atualizarProgressoBusca(4 + (concluidas / totalInicial) * 84,
+          grid === 1 ? 'Consultando Overpass…' : 'Célula ' + concluidas + '/' + totalInicial + ' — ' + cidade,
+          (data ? data.elements.length : 0) + ' elementos na última célula');
+        return data;
+      });
+      resultados.forEach((data, i) => {
+        if (data) { pois = pois.concat(processarElementsOverpass(data.elements)); celulasOk++; }
+        else falhasFinais.push(i);
+      });
+      console.log('[BUSCA] 1ª passada:', celulasOk + '/' + totalInicial, '→', pois.length, 'POIs');
+
+      // ---------- Cidade inteira falhou? tenta grid 3x3 paralelo ----------
+      if (grid === 1 && !celulasOk) {
+        console.log('[BUSCA] Cidade inteira falhou — dividindo em grid 3x3');
+        atualizarProgressoBusca(20, 'Cidade inteira falhou — dividindo em 9 células paralelas…', '');
+        grid = 3;
+        cells = dividirBBox(bboxInfo.bbox, grid);
+        falhasFinais = [];
+        let c2 = 0;
+        const res2 = await rodarEmParalelo(cells, 4, async (cell, i) => {
+          const data = await tentarOverpass(construirQueryOverpass(cell, 20), i + 1, 25000, 2);
+          c2++;
+          atualizarProgressoBusca(20 + (c2 / cells.length) * 68, 'Célula ' + c2 + '/' + cells.length, pois.length + ' estabelecimentos');
+          return data;
+        });
+        res2.forEach((data, i) => {
+          if (data) { pois = pois.concat(processarElementsOverpass(data.elements)); celulasOk++; }
+          else falhasFinais.push(i);
+        });
       }
 
-      if (pois.length < 10) {
-        console.warn('[BUSCA] Poucos POIs — Camada 2: Photon');
-        toast('🔍 Complementando…', 'warn', 3500);
+      // ---------- 2ª PASSADA: refaz só as células que falharam (88% → 94%) ----------
+      if (falhasFinais.length) {
+        console.log('[BUSCA] Reprocessando', falhasFinais.length, 'células com falha');
+        resetarFalhasEndpoints();
+        atualizarProgressoBusca(88, 'Reprocessando ' + falhasFinais.length + ' célula(s) com falha…', '');
+        const celulasFalhas = falhasFinais.map(i => cells[i]);
+        const res3 = await rodarEmParalelo(celulasFalhas, 3, async (cell, k) => {
+          const data = await tentarOverpass(construirQueryOverpass(cell, 20), k + 2, 25000, 2);
+          atualizarProgressoBusca(88 + ((k + 1) / celulasFalhas.length) * 6, 'Reprocessando célula ' + (k + 1) + '/' + celulasFalhas.length + '…', pois.length + ' estabelecimentos');
+          return data;
+        });
+        falhasFinais = [];
+        res3.forEach((data, k) => {
+          if (data) { pois = pois.concat(processarElementsOverpass(data.elements)); celulasOk++; }
+          else falhasFinais.push(-1);
+        });
+      }
+      atualizarProgressoBusca(94, 'Consolidando…', pois.length + ' elementos');
+
+      // ---------- Mescla com cache anterior para não perder dados ----------
+      if (anterior && anterior.pois && falhasFinais.length > 0) {
+        console.log('[BUSCA] Mesclando com cache anterior:', anterior.pois.length);
+        pois = pois.concat(anterior.pois);
+      }
+
+      // ---------- Photon só se Overpass não rendeu nada ----------
+      if (pois.length < 20) {
+        atualizarProgressoBusca(96, 'Overpass indisponível — tentando Photon…', '');
         const photon = await buscarViaPhoton(latRef, lngRef);
-        console.log('[BUSCA] Camada 2 ✓:', photon.length);
+        console.log('[BUSCA] Photon:', photon.length);
         pois = pois.concat(photon);
       }
 
-      const curados = obterListaCurada(latRef, lngRef);
-      console.log('[BUSCA] Camada 3 ✓:', curados.length);
-      pois = pois.concat(curados);
+      // ---------- Lista curada ----------
+      atualizarProgressoBusca(98, 'Aplicando lista curada…', '');
+      pois = pois.concat(obterListaCurada(latRef, lngRef));
 
-      // Deduplicação
-      const dedup = [];
-      const vistos = new Set();
-      pois.forEach(p => {
-        const chave = normalizar(p.nome) + '|' + Math.round(p.lat * 1000) + '|' + Math.round(p.lng * 1000);
-        if (vistos.has(chave)) return;
-        const duplicado = dedup.find(d => normalizar(d.nome) === normalizar(p.nome) && distanciaMetros(d.lat, d.lng, p.lat, p.lng) < 150);
-        if (duplicado) return;
-        vistos.add(chave);
-        dedup.push(p);
-      });
-
-      todosPOIs = dedup;
-      console.log('[BUSCA] ✅ Total final:', todosPOIs.length);
+      const final = deduplicar(pois);
+      atualizarProgressoBusca(100, 'Concluído!', final.length + ' estabelecimentos');
+      await sleep(300);
 
       const porCat = {};
-      todosPOIs.forEach(p => { porCat[p.categoria] = (porCat[p.categoria] || 0) + 1; });
-      console.log('[BUSCA] Por categoria:', porCat);
+      final.forEach(p => { porCat[p.categoria] = (porCat[p.categoria] || 0) + 1; });
+      console.log('[BUSCA] ✅ Total:', final.length, porCat);
 
-      if (todosPOIs.length === 0) {
+      if (final.length === 0) {
+        led('led-poi','err');
         toast('ℹ️ Nenhum estabelecimento encontrado.', 'warn', 6000);
-        renderizar();
+        definirPOIs([]); montarBairros(); renderizar();
         return;
       }
 
-      cachePOIs.set(normalizar(cidade), todosPOIs);
+      const completo = falhasFinais.length === 0;
+      const registro = { pois: final, completo, ts: Date.now() };
+      cachePOIs.set(chave, registro);
+      salvarCacheLocal(chave, registro);
+
+      definirPOIs(final);
       montarBairros();
       renderizar();
-      setTimeout(() => fitAll(), 400);
-      led('led-poi','ok'); led('led-net','ok');
-      toast('✅ ' + todosPOIs.length + ' estabelecimentos em ' + cidade, 'success', 5000);
+      setTimeout(fitAll, 400);
+
+      led('led-net', celulasOk > 0 ? 'ok' : 'err');
+      led('led-poi', completo ? 'ok' : 'err');
+      if (completo) toast('✅ ' + final.length + ' estabelecimentos em ' + cidade, 'success', 5000);
+      else if (celulasOk > 0) toast('⚠️ ' + final.length + ' POIs — ' + falhasFinais.length + '/' + totalInicial + ' células falharam. Toque em 🔍 Buscar para completar.', 'warn', 8000);
+      else toast('⚠️ Servidores Overpass indisponíveis — usando ' + final.length + ' POIs (cache/lista local). Tente novamente em instantes.', 'warn', 8000);
     } catch (err) {
       console.error('[BUSCA] Erro:', err);
       led('led-poi','err'); led('led-net','err');
       const curados = obterListaCurada(latRef, lngRef);
-      if (curados.length > 0) {
-        todosPOIs = curados; montarBairros(); renderizar(); setTimeout(() => fitAll(), 400);
-        toast('⚠️ APIs falharam — usando lista curada (' + curados.length + ')', 'warn', 6000);
-      } else {
-        toast('❌ Busca falhou e não há lista local para esta região.', 'error', 6000);
-      }
+      if (curados.length) {
+        definirPOIs(curados); montarBairros(); renderizar(); setTimeout(fitAll, 400);
+        toast('⚠️ Busca falhou — usando lista curada (' + curados.length + ')', 'warn', 6000);
+      } else toast('❌ Busca falhou e não há lista local.', 'error', 6000);
     } finally {
       showLoading(false);
       buscaEmAndamento = false;
@@ -1077,11 +1533,19 @@
   /* ==========================================================
      BAIRROS
      ========================================================== */
-  function montarBairros() {
-    bairrosSelecionados = {};
-    const vistos = new Set();
+  function contagemPorBairro() {
+    const total = {}, verif = {};
     todosPOIs.forEach(p => {
-      if (!vistos.has(p.bairro)) { vistos.add(p.bairro); bairrosSelecionados[p.bairro] = true; }
+      total[p.bairro] = (total[p.bairro] || 0) + 1;
+      if (verificados[p.id]) verif[p.bairro] = (verif[p.bairro] || 0) + 1;
+    });
+    return { total, verif };
+  }
+  function montarBairros() {
+    const anterior = bairrosSelecionados;
+    bairrosSelecionados = {};
+    todosPOIs.forEach(p => {
+      if (!(p.bairro in bairrosSelecionados)) bairrosSelecionados[p.bairro] = (p.bairro in anterior) ? anterior[p.bairro] : true;
     });
     renderizarChipsBairros();
   }
@@ -1092,15 +1556,15 @@
   }
   function renderizarChipsBairros() {
     const c = $('bairros-lista'); c.innerHTML = '';
-    const bairros = Object.keys(bairrosSelecionados).sort();
+    const bairros = Object.keys(bairrosSelecionados).sort((a, b) => a.localeCompare(b, 'pt-BR'));
     if (!bairros.length) {
       c.innerHTML = '<span style="color:#999;font-size:.68rem;">Nenhum bairro.</span>';
       atualizarContadorBairros();
       return;
     }
+    const { total, verif } = contagemPorBairro();
+    const frag = document.createDocumentFragment();
     bairros.forEach(b => {
-      const total = todosPOIs.filter(p => p.bairro === b).length;
-      const verif = todosPOIs.filter(p => p.bairro === b && verificados[p.id]).length;
       const lbl = document.createElement('label');
       lbl.className = 'bairro-chip' + (bairrosSelecionados[b] ? ' ativo' : '');
       const cb = document.createElement('input');
@@ -1116,10 +1580,11 @@
       lbl.appendChild(document.createTextNode(b + ' '));
       const badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = '✅' + verif + '/' + total;
+      badge.textContent = '✅' + (verif[b] || 0) + '/' + (total[b] || 0);
       lbl.appendChild(badge);
-      c.appendChild(lbl);
+      frag.appendChild(lbl);
     });
+    c.appendChild(frag);
     atualizarContadorBairros();
   }
   function marcarTodosBairros(marcar) {
@@ -1130,24 +1595,23 @@
   }
 
   /* ==========================================================
-     VERIFICAÇÃO + LISTA
+     VERIFICAÇÃO
      ========================================================== */
   function distanciaParaPoi(p) { return userLatLng ? distanciaMetros(userLatLng.lat, userLatLng.lng, p.lat, p.lng) : null; }
   function atualizarBotoesVerificacao() {
     document.querySelectorAll('.btn-verificar[data-poi-id]').forEach(btn => {
-      const poi = todosPOIs.find(p => p.id === btn.dataset.poiId);
+      const poi = poiPorId.get(btn.dataset.poiId);
       if (!poi || verificados[poi.id]) return;
       const d = distanciaParaPoi(poi);
-      if (d !== null && d <= 100) btn.classList.add('perto');
-      else btn.classList.remove('perto');
+      btn.classList.toggle('perto', d !== null && d <= 100);
     });
   }
   function verificarPOI(poi) {
-    if (!usuario) { toast('❌ Defina seu nome', 'error'); return; }
+    if (!usuario) { toast('❌ Defina seu nome', 'error'); mostrarModalUsuario(); return; }
     if (verificados[poi.id]) { toast('ℹ️ Já verificado', 'warn'); return; }
     const d = distanciaParaPoi(poi);
     if (d === null) { if (!confirm('GPS indisponível. Marcar SEM posição?')) return; }
-    else if (d > 100) { if (!confirm(`Você está a ${Math.round(d)}m. Confirmar mesmo assim?`)) return; }
+    else if (d > 100) { if (!confirm('Você está a ' + Math.round(d) + ' m. Confirmar mesmo assim?')) return; }
     verificados[poi.id] = {
       id: poi.id, nome: poi.nome, tipo: poi.tipo, categoria: poi.categoria,
       bairro: poi.bairro, endereco: poi.endereco,
@@ -1157,8 +1621,24 @@
       timestamp: new Date().toISOString(),
       usuario, plataforma: plataformaAtual
     };
-    salvarLog(); renderizar();
+    salvarLog();
+    renderizarChipsBairros();
+    renderizar();
     toast('✅ ' + poi.nome + ' verificado!', 'success', 4000);
+  }
+
+  /* ==========================================================
+     RENDERIZAÇÃO
+     ========================================================== */
+  function conteudoPopup(poi) {
+    const v = verificados[poi.id];
+    return '<div style="font-family:Segoe UI,sans-serif;min-width:200px;"><strong>' + escapeHtml(poi.nome) + '</strong><br>' +
+      '<span style="font-size:11px;color:#666;">' + escapeHtml(poi.tipo) + '</span><br>' +
+      '<span style="font-size:10px;color:#888;">' + escapeHtml(poi.bairro) + ' · ' + escapeHtml(poi.endereco) + '</span><br>' +
+      (v
+        ? '<div style="margin-top:6px;padding:6px;background:#d4edda;border:1px solid #28a745;border-radius:5px;font-size:10px;color:#155724;">✅ ' + escapeHtml(v.usuario) + '<br>🕐 ' + new Date(v.timestamp).toLocaleString('pt-BR') + '</div>'
+        : '<div style="margin-top:6px;padding:6px;background:#fef3cd;border:1px solid #ffc107;border-radius:5px;font-size:10px;color:#856404;">⚠️ Pendente</div>') +
+      '</div>';
   }
 
   function renderizar() {
@@ -1174,51 +1654,54 @@
     filtrados = filtrados.filter(p => bairrosSelecionados[p.bairro] !== false);
 
     const total = todosPOIs.length;
-    const verif = Object.keys(verificados).length;
-    const pend = Math.max(0, total - verif);
+    const verif = todosPOIs.filter(p => verificados[p.id]).length;
     $('cont-verif').textContent = verif;
-    $('cont-pend').textContent = pend;
+    $('cont-pend').textContent = Math.max(0, total - verif);
     $('progresso-texto').textContent = verif + ' / ' + total;
-    $('barra-fill').style.width = total > 0 ? ((verif/total)*100).toFixed(1) + '%' : '0%';
+    $('barra-fill').style.width = total > 0 ? ((verif / total) * 100).toFixed(1) + '%' : '0%';
 
     if (!filtrados.length) {
       lista.innerHTML = '<p style="padding:24px;text-align:center;color:#999;font-size:.8rem;">Nenhum estabelecimento para os filtros.</p>';
       return;
     }
 
+    const { total: totB, verif: verB } = contagemPorBairro();
     const porBairro = {};
-    filtrados.forEach(p => {
-      if (!porBairro[p.bairro]) porBairro[p.bairro] = [];
-      porBairro[p.bairro].push(p);
-    });
+    filtrados.forEach(p => { (porBairro[p.bairro] = porBairro[p.bairro] || []).push(p); });
 
-    Object.keys(porBairro).sort().forEach(bairro => {
+    const frag = document.createDocumentFragment();
+    Object.keys(porBairro).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(bairro => {
       const group = document.createElement('div');
       group.className = 'bairro-group';
       const title = document.createElement('div');
       title.className = 'bairro-title';
-      const todosV = todosPOIs.filter(p => p.bairro === bairro).length;
-      const verifB = todosPOIs.filter(p => p.bairro === bairro && verificados[p.id]).length;
-      title.innerHTML = '📍 ' + bairro + ' <span class="count">(' + verifB + '/' + todosV + ' verificados)</span>';
+      title.innerHTML = '📍 ' + escapeHtml(bairro) + ' <span class="count">(' + (verB[bairro] || 0) + '/' + (totB[bairro] || 0) + ' verificados)</span>';
       group.appendChild(title);
 
-      porBairro[bairro].forEach(poi => {
+      porBairro[bairro].sort((a, b) => {
+        const va = verificados[a.id] ? 1 : 0, vb = verificados[b.id] ? 1 : 0;
+        if (va !== vb) return va - vb;
+        return (a.nome || '').localeCompare(b.nome || '', 'pt-BR');
+      }).forEach(poi => {
         const estaVerif = !!verificados[poi.id];
         const item = document.createElement('div');
         item.className = 'est-item' + (estaVerif ? ' verificado' : '');
         item.dataset.id = poi.id;
-        const statusLabel = estaVerif ? '✅ Verificado' : '⚠️ Pendente';
-        const statusClass = estaVerif ? 's-verificado' : 's-verificar';
-        const corIcone = estaVerif ? '#d4edda' : '#fef3cd';
-        const btnVerifHTML = estaVerif
-          ? '<button class="btn-rota-mini" data-rota-id="'+poi.id+'">🗺️ Rota</button>'
-          : '<button class="btn-verificar" data-poi-id="'+poi.id+'">✅ Verificar</button><button class="btn-rota-mini" data-rota-id="'+poi.id+'">🗺️</button>';
-        item.innerHTML = '<div class="est-icon" style="background:'+corIcone+';">'+(ICONE_POR_TIPO[poi.tipo] || '🏪')+'</div><div class="est-info"><div class="est-nome">'+poi.nome+'</div><div class="est-tipo">'+poi.tipo+' · '+poi.endereco+'</div></div><div class="est-acoes"><span class="est-status '+statusClass+'">'+statusLabel+'</span>'+btnVerifHTML+'</div>';
+        const idAttr = escapeHtml(poi.id);
+        const btns = estaVerif
+          ? '<button class="btn-rota-mini" data-rota-id="' + idAttr + '">🗺️ Rota</button>'
+          : '<button class="btn-verificar" data-poi-id="' + idAttr + '">✅ Verificar</button><button class="btn-rota-mini" data-rota-id="' + idAttr + '">🗺️</button>';
+        item.innerHTML =
+          '<div class="est-icon" style="background:' + (estaVerif ? '#d4edda' : '#fef3cd') + ';">' + (ICONE_POR_TIPO[poi.tipo] || '🏪') + '</div>' +
+          '<div class="est-info"><div class="est-nome">' + escapeHtml(poi.nome) + '</div><div class="est-tipo">' + escapeHtml(poi.tipo) + ' · ' + escapeHtml(poi.endereco) + '</div></div>' +
+          '<div class="est-acoes"><span class="est-status ' + (estaVerif ? 's-verificado' : 's-verificar') + '">' + (estaVerif ? '✅ Verificado' : '⚠️ Pendente') + '</span>' + btns + '</div>';
+
         item.addEventListener('click', e => {
           if (e.target.closest('button')) return;
           map.setView([poi.lat, poi.lng], 18);
           document.querySelectorAll('.est-item').forEach(el => el.classList.remove('active'));
           item.classList.add('active');
+          markersLayer.eachLayer(l => { if (l._poiId === poi.id) l.openPopup(); });
         });
         const bv = item.querySelector('.btn-verificar');
         if (bv) bv.addEventListener('click', e => { e.stopPropagation(); verificarPOI(poi); });
@@ -1226,18 +1709,14 @@
         if (br) br.addEventListener('click', e => { e.stopPropagation(); calcularRota(poi); });
         group.appendChild(item);
 
-        const cor = estaVerif ? '#27ae60' : '#f1c40f';
-        const borda = estaVerif ? '#1e8449' : '#b7950b';
-        const icon = L.divIcon({
-          className: 'custom-marker',
-          html: '<div style="background:'+cor+';width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid '+borda+';box-shadow:0 2px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:10px;color:#fff;font-weight:bold;">⚖</span></div>',
-          iconSize:[26,26], iconAnchor:[13,26], popupAnchor:[0,-26]
-        });
-        const popup = '<div style="font-family:Segoe UI,sans-serif;min-width:200px;"><strong>'+poi.nome+'</strong><br><span style="font-size:11px;color:#666;">'+poi.tipo+'</span><br><span style="font-size:10px;color:#888;">'+poi.bairro+' · '+poi.endereco+'</span><br>'+(estaVerif ? '<div style="margin-top:6px;padding:6px;background:#d4edda;border:1px solid #28a745;border-radius:5px;font-size:10px;color:#155724;">✅ '+verificados[poi.id].usuario+'<br>🕐 '+new Date(verificados[poi.id].timestamp).toLocaleString('pt-BR')+'</div>' : '<div style="margin-top:6px;padding:6px;background:#fef3cd;border:1px solid #ffc107;border-radius:5px;font-size:10px;color:#856404;">⚠️ Pendente</div>')+'</div>';
-        L.marker([poi.lat, poi.lng], { icon }).addTo(markersLayer).bindPopup(popup);
+        const m = L.marker([poi.lat, poi.lng], { icon: criarIcone(estaVerif ? 'verificado' : 'pendente') });
+        m._poiId = poi.id;
+        m.bindPopup(() => conteudoPopup(poi));
+        markersLayer.addLayer(m);
       });
-      lista.appendChild(group);
+      frag.appendChild(group);
     });
+    lista.appendChild(frag);
     atualizarBotoesVerificacao();
   }
 
@@ -1246,33 +1725,20 @@
     const camadas = markersLayer.getLayers();
     if (!camadas || camadas.length === 0) return;
     try {
-      if (typeof markersLayer.getBounds === 'function') {
-        const bounds = markersLayer.getBounds();
-        if (bounds && bounds.isValid()) { map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 }); return; }
-      }
-      let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
-      camadas.forEach(layer => {
-        if (layer.getLatLng) {
-          const ll = layer.getLatLng();
-          if (ll.lat < minLat) minLat = ll.lat;
-          if (ll.lat > maxLat) maxLat = ll.lat;
-          if (ll.lng < minLng) minLng = ll.lng;
-          if (ll.lng > maxLng) maxLng = ll.lng;
-        }
-      });
-      if (minLat < maxLat && minLng < maxLng) map.fitBounds([[minLat, minLng], [maxLat, maxLng]], { padding: [60, 60], maxZoom: 15 });
+      const bounds = markersLayer.getBounds();
+      if (bounds && bounds.isValid()) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
     } catch (err) {
       if (userLatLng) map.setView([userLatLng.lat, userLatLng.lng], 13);
     }
   }
 
   /* ==========================================================
-     ROTA
+     ROTA — OSRM com fallback para segundo servidor
      ========================================================== */
-  async function calcularRota(destino) {
+  function calcularRota(destino) {
     if (!userLatLng) {
       showLoading(true, 'Obtendo GPS');
-      getLocation(false, false, lat => { showLoading(false); if (lat) executarRota(lat, destino); });
+      getLocation(false, false, pos => { showLoading(false); if (pos) executarRota(pos, destino); });
       return;
     }
     executarRota(userLatLng, destino);
@@ -1280,11 +1746,18 @@
   async function executarRota(origem, destino) {
     showLoading(true, 'Calculando rota'); led('led-net','wait');
     try {
-      const url = API.osrm + '/' + origem.lng + ',' + origem.lat + ';' + destino.lng + ',' + destino.lat + '?overview=full&geometries=geojson';
-      const r = await fetchComTimeout(url, { method:'GET' }, 15000);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const data = await r.json();
-      if (data.code !== 'Ok' || !data.routes?.length) throw new Error('OSRM');
+      const caminho = '/' + origem.lng + ',' + origem.lat + ';' + destino.lng + ',' + destino.lat + '?overview=full&geometries=geojson';
+      let data = null, ultimoErro = null;
+      for (const base of API.osrm) {
+        try {
+          const r = await fetchComTimeout(base + caminho, { method:'GET' }, 12000);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const j = await r.json();
+          if (j.code !== 'Ok' || !j.routes || !j.routes.length) throw new Error('OSRM sem rota');
+          data = j; break;
+        } catch (e) { ultimoErro = e; console.warn('[OSRM] ✗', base, e.message); }
+      }
+      if (!data) throw ultimoErro || new Error('OSRM');
       const route = data.routes[0];
       const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
       if (routeLine) map.removeLayer(routeLine);
@@ -1292,13 +1765,19 @@
       if (destMarker) map.removeLayer(destMarker);
       routeBgLine = L.polyline(coords, { color:'#fff', weight:10, opacity:.6 }).addTo(map);
       routeLine = L.polyline(coords, { color:'#1a3c6e', weight:6, opacity:.9 }).addTo(map);
-      destMarker = L.marker([destino.lat, destino.lng], { icon: criarIcone(verificados[destino.id] ? 'verificado' : 'verificar') })
-        .addTo(map).bindPopup('🏁 ' + destino.nome).openPopup();
+      destMarker = L.marker([destino.lat, destino.lng], { icon: criarIcone(verificados[destino.id] ? 'verificado' : 'pendente') })
+        .addTo(map).bindPopup('🏁 ' + escapeHtml(destino.nome)).openPopup();
       map.fitBounds(routeLine.getBounds(), { padding: [70, 70] });
-      const km = (route.distance/1000).toFixed(2).replace('.', ',');
-      const min = Math.round(route.duration/60);
-      $('route-info').innerHTML = '<div><div class="big">📏 ' + km + ' km</div><div style="font-size:.7rem;">' + destino.nome + '</div></div><div style="border-left:1px solid rgba(255,255,255,.3);padding-left:12px;"><div class="big">⏱ ' + min + ' min</div></div><button onclick="this.parentElement.style.display=\'none\'">✕</button>';
+      const km = (route.distance / 1000).toFixed(2).replace('.', ',');
+      const min = Math.round(route.duration / 60);
+      $('route-info').innerHTML = '<div><div class="big">📏 ' + km + ' km</div><div style="font-size:.7rem;">' + escapeHtml(destino.nome) + '</div></div><div style="border-left:1px solid rgba(255,255,255,.3);padding-left:12px;"><div class="big">⏱ ' + min + ' min</div></div><button id="btn-fechar-rota">✕</button>';
       $('route-info').style.display = 'flex';
+      $('btn-fechar-rota').addEventListener('click', () => {
+        $('route-info').style.display = 'none';
+        if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+        if (routeBgLine) { map.removeLayer(routeBgLine); routeBgLine = null; }
+        if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
+      });
       led('led-net','ok');
     } catch (e) {
       led('led-net','err');
@@ -1309,18 +1788,34 @@
   }
 
   /* ==========================================================
-     BUSCA MANUAL
+     BUSCA MANUAL / INICIAL
      ========================================================== */
-  function buscarManual() {
-    if (!userLatLng) { toast('📍 Ative o GPS primeiro', 'warn', 5000); return; }
-    if (!cidadeAtual) { toast('🏙️ Cidade não detectada', 'warn', 5000); return; }
-    cachePOIs.delete(normalizar(cidadeAtual));
-    ultimaBuscaTimestamp = 0;
+  async function buscarManual() {
+    if (buscaEmAndamento) { toast('⏳ Busca em andamento', 'warn', 2500); return; }
+    if (!userLatLng) { toast('📍 Ative o GPS primeiro (📡)', 'warn', 5000); return; }
+    if (!cidadeAtual) {
+      toast('🏙️ Detectando cidade…', '', 2500);
+      const r = (await reversePhoton(userLatLng.lat, userLatLng.lng)) || (await reverseNominatim(userLatLng.lat, userLatLng.lng));
+      if (!r) { toast('🏙️ Cidade não detectada — tente novamente', 'warn', 5000); return; }
+      cidadeAtual = r.cidade; bairroAtual = r.bairro;
+      $('cidade-atual').textContent = r.cidade; $('bairro-atual').textContent = r.bairro;
+    }
+    const chave = normalizar(cidadeAtual);
+    cachePOIs.delete(chave);            // força nova varredura (mescla com cache em disco se falhar)
     buscarPOIsDaCidade(cidadeAtual, userLatLng.lat, userLatLng.lng);
   }
-  function agendarBusca() {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(buscarManual, 800);
+
+  // Garante que a busca inicial ocorra mesmo se BDC/Photon/Nominatim demorarem
+  async function garantirBuscaInicial(tentativa) {
+    tentativa = tentativa || 1;
+    if (buscaEmAndamento || todosPOIs.length > 0) return;
+    if (!userLatLng) return;
+    if (detectando) { setTimeout(() => garantirBuscaInicial(tentativa), 2500); return; }
+    if (cidadeAtual) { iniciarCarga(cidadeAtual, userLatLng.lat, userLatLng.lng); return; }
+    const r = (await reversePhoton(userLatLng.lat, userLatLng.lng)) || (await reverseNominatim(userLatLng.lat, userLatLng.lng));
+    if (r) { aplicarCidade(r.cidade, r.bairro, 'Fallback', userLatLng.lat, userLatLng.lng); return; }
+    if (tentativa < 4) setTimeout(() => garantirBuscaInicial(tentativa + 1), 3000);
+    else toast('⚠️ Não foi possível detectar a cidade — toque em 🔍 Buscar', 'warn', 6000);
   }
 
   /* ==========================================================
@@ -1340,6 +1835,7 @@
     carregarLog();
     $('modal-user').classList.remove('show');
     toast('👤 ' + n, 'success', 3000);
+    montarBairros();
     renderizar();
   }
 
@@ -1348,45 +1844,36 @@
      ========================================================== */
   function bindUI() {
     aplicarEstadoPaineis();
-
-    // Colapsar / expandir sidebar inteira
     $('btn-collapse-sidebar').addEventListener('click', toggleCollapseSidebar);
     $('btn-expand-sidebar').addEventListener('click', toggleCollapseSidebar);
-
-    // Colapsar painéis individuais
     $('btn-toggle-all').addEventListener('click', toggleAllPanels);
 
-    // Filtros
-    $('tipoFilter').addEventListener('change', e => { filtroCategoria = e.target.value; agendarBusca(); });
-    $('statusFilter').addEventListener('change', e => { filtroStatus = e.target.value; agendarBusca(); });
+    // Filtros apenas re-renderizam (NÃO disparam nova varredura)
+    $('tipoFilter').addEventListener('change', e => { filtroCategoria = e.target.value; renderizar(); });
+    $('statusFilter').addEventListener('change', e => { filtroStatus = e.target.value; renderizar(); });
     $('btn-buscar').addEventListener('click', buscarManual);
 
-    // Mapa
     $('gps-btn').addEventListener('click', () => {
       const b = $('gps-btn');
       b.textContent = '⏳'; b.disabled = true;
-      getLocation(true, false, lat => {
+      getLocation(true, false, pos => {
         b.textContent = '📡'; b.disabled = false;
-        if (lat) { b.classList.add('tracking'); iniciarRastreamento(); }
+        if (pos) { b.classList.add('tracking'); iniciarRastreamento(); }
       });
     });
     $('fit-btn').addEventListener('click', fitAll);
     $('sat-btn').addEventListener('click', alternarModoMapa);
 
-    // Usuário
     $('btn-change-user').addEventListener('click', () => mostrarModalUsuario('Trocar de fiscal.'));
     $('btn-save-user').addEventListener('click', salvarNomeUsuario);
     $('input-user').addEventListener('keypress', e => { if (e.key === 'Enter') salvarNomeUsuario(); });
 
-    // Export / Limpar
     $('btn-export').addEventListener('click', baixarLog);
     $('btn-clear').addEventListener('click', limparVerificacoes);
 
-    // Bairros
     $('btn-marcar-todos').addEventListener('click', () => marcarTodosBairros(true));
     $('btn-desmarcar-todos').addEventListener('click', () => marcarTodosBairros(false));
 
-    // Import
     $('btn-importar-json').addEventListener('click', () => $('input-file-json').click());
     $('input-file-json').addEventListener('change', e => {
       const f = e.target.files && e.target.files[0];
@@ -1404,15 +1891,11 @@
       return;
     }
     exibirPlataforma();
-
-    // Restaura estado colapsado da sidebar ANTES do map init
-    if (localStorage.getItem(CHAVE_SIDEBAR_COLLAPSED) === '1') {
-      document.body.classList.add('sidebar-collapsed');
-    }
+    if (localStorage.getItem(CHAVE_SIDEBAR_COLLAPSED) === '1') document.body.classList.add('sidebar-collapsed');
 
     try { initMap(); }
     catch (e) {
-      $('map').innerHTML = '<div style="padding:40px;color:#c00;">Erro: ' + e.message + '</div>';
+      $('map').innerHTML = '<div style="padding:40px;color:#c00;">Erro: ' + escapeHtml(e.message) + '</div>';
       return;
     }
     bindUI();
@@ -1421,22 +1904,13 @@
     if (carregarUsuario()) carregarLog();
     else setTimeout(() => mostrarModalUsuario(), 400);
 
-    // Busca automática ao carregar
     setTimeout(() => {
-      getLocation(false, false, lat => {
-        if (lat) {
-          iniciarRastreamento();
-          setTimeout(() => {
-            if (cidadeAtual) {
-              const chave = normalizar(cidadeAtual);
-              cachePOIs.delete(chave);
-              ultimaBuscaTimestamp = 0;
-              buscarPOIsDaCidade(cidadeAtual, userLatLng.lat, userLatLng.lng);
-            }
-          }, 500);
-        } else {
-          toast('⚠️ Clique em 📡 para ativar o GPS', 'warn', 6000);
-        }
+      getLocation(false, false, pos => {
+        if (!pos) { toast('⚠️ Clique em 📡 para ativar o GPS', 'warn', 6000); return; }
+        iniciarRastreamento();
+        $('gps-btn').classList.add('tracking');
+        // Rede de segurança: se a detecção normal não iniciou a carga, inicia aqui
+        setTimeout(() => garantirBuscaInicial(1), 3500);
       });
     }, 800);
 
