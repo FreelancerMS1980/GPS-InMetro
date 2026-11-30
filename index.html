@@ -145,6 +145,11 @@
   .bairro-chip.ativo { background:#1a3c6e; color:#fff; border-color:#1a3c6e; }
   .bairro-chip .badge { font-size:.55rem; opacity:.7; }
 
+  #panel-log .panel-content { background:#fbfcff; max-height:150px; overflow-y:auto; }
+  .log-item { font-size:.63rem; padding:3px 0; border-bottom:1px dashed #e5e9f0; line-height:1.45; }
+  .log-hora { color:#1a3c6e; font-weight:700; font-family:monospace; font-size:.6rem; }
+  .log-loc { color:#888; font-size:.58rem; }
+
   #panel-legenda .panel-content { background:#fff; display:flex; gap:14px; font-size:.68rem; padding-top:6px; padding-bottom:6px; }
   .lg { display:flex; align-items:center; gap:4px; }
   .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:2px solid rgba(0,0,0,.15); }
@@ -346,6 +351,20 @@
           <button class="btn-bairro btn-bairro-desmarcar" id="btn-desmarcar-todos">✗ Desmarcar todos</button>
         </div>
         <div id="bairros-lista"><span style="color:#999;font-size:.68rem;">Aguardando busca…</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-log" data-panel="log">
+      <div class="panel-header">
+        <span class="panel-titulo">📋 Log de atividades <span class="badge-info" id="log-count">0</span></span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="panel-content">
+        <div style="font-size:.62rem;color:#555;margin-bottom:4px;">
+          🧪 Testando em: <strong id="log-cidade">—</strong><br>
+          🛰️ Geolocalização: <strong id="log-gps">sem GPS</strong>
+        </div>
+        <div id="log-lista"><span style="color:#999;font-size:.66rem;">Sem eventos ainda.</span></div>
       </div>
     </div>
 
@@ -729,6 +748,7 @@
     return {
       usuario, plataforma: plataformaAtual, sessao_iniciada: sessaoIniciada,
       ultima_atualizacao: new Date().toISOString(),
+      eventos: eventos.slice(-200),
       resumo: {
         total_estabelecimentos: todosPOIs.length,
         total_verificados: Object.keys(verificados).length,
@@ -795,6 +815,7 @@
 
         salvarLog();
         $('modal-user').classList.remove('show');
+        registrarLog('📂 Importado: ' + totalImportado + ' verificações de "' + nomeFiscal + '"');
         toast('✅ Importado: ' + totalImportado + ' verificações de "' + nomeFiscal + '"', 'success', 6000);
         montarBairros(); renderizar();
         if (todosPOIs.length > 0) setTimeout(() => fitAll(), 500);
@@ -843,6 +864,44 @@
     t.textContent = msg; t.className = type || ''; t.style.display = 'block';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.style.display = 'none'; }, dur || 4500);
+  }
+
+  /* ==========================================================
+     LOG DE ATIVIDADES (painel + exportação JSON)
+     Cada evento registra: hora, o que aconteceu, ONDE está
+     sendo testado (cidade/bairro) e a geolocalização do fiscal.
+     ========================================================== */
+  const eventos = [];
+  function registrarLog(msg) {
+    eventos.push({
+      timestamp: new Date().toISOString(),
+      evento: msg,
+      onde_testado: { cidade: cidadeAtual || '—', bairro: bairroAtual || '—' },
+      geolocalizacao: userLatLng ? { lat: +userLatLng.lat.toFixed(6), lng: +userLatLng.lng.toFixed(6), precisao_m: Math.round(userLatLng.accuracy || 0) } : null
+    });
+    if (eventos.length > 300) eventos.shift();
+    renderizarLog();
+  }
+  function renderizarLog() {
+    const c = $('log-lista'); if (!c) return;
+    const cnt = $('log-count'); if (cnt) cnt.textContent = eventos.length;
+    const cid = $('log-cidade'); if (cid) cid.textContent = (cidadeAtual || '—') + (bairroAtual ? ' / ' + bairroAtual : '');
+    const gps = $('log-gps'); if (gps) gps.textContent = userLatLng
+      ? (userLatLng.lat.toFixed(5) + ', ' + userLatLng.lng.toFixed(5) + ' (±' + Math.round(userLatLng.accuracy) + ' m)')
+      : 'sem GPS';
+    if (!eventos.length) { c.innerHTML = '<span style="color:#999;font-size:.66rem;">Sem eventos ainda.</span>'; return; }
+    const frag = document.createDocumentFragment();
+    eventos.slice(-60).reverse().forEach(ev => {
+      const div = document.createElement('div');
+      div.className = 'log-item';
+      const hora = new Date(ev.timestamp).toLocaleTimeString('pt-BR');
+      const geo = ev.geolocalizacao ? ' · ' + ev.geolocalizacao.lat + ', ' + ev.geolocalizacao.lng : '';
+      div.innerHTML = '<span class="log-hora">' + hora + '</span> ' + escapeHtml(ev.evento) +
+        '<div class="log-loc">📍 ' + escapeHtml(ev.onde_testado.cidade + ' / ' + ev.onde_testado.bairro) + geo + '</div>';
+      frag.appendChild(div);
+    });
+    c.innerHTML = '';
+    c.appendChild(frag);
   }
 
   function showLoading(show, msg, opts) {
@@ -1025,6 +1084,7 @@
       pos => {
         userLatLng = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
         atualizarUserMarker(); led('led-gps','ok');
+        registrarLog('✅ GPS ativo (±' + Math.round(pos.coords.accuracy) + ' m)');
         if (moveView) map.setView([userLatLng.lat, userLatLng.lng], 17);
         detectarCidadeEBairro(userLatLng.lat, userLatLng.lng);
         if (!silent) toast('✅ GPS (±' + Math.round(userLatLng.accuracy) + 'm)', 'success', 2500);
@@ -1032,6 +1092,7 @@
       },
       err => {
         led('led-gps','err');
+        registrarLog('❌ GPS: ' + (err.code === 1 ? 'permissão negada' : 'indisponível'));
         if (!silent) toast('❌ GPS: ' + (err.code === 1 ? 'permissão negada' : 'indisponível'), 'error', 5000);
         onDone(null);
       },
@@ -1130,6 +1191,7 @@
     $('bairro-atual').textContent = bairroAtual;
     led('led-net','ok');
     console.log('[GEO] ' + fonte + ' → ' + cidade + ' / ' + bairro);
+    registrarLog('🏙️ Local detectado (' + fonte + '): ' + cidade + ' / ' + bairro);
     if ((mudou || todosPOIs.length === 0) && !buscaEmAndamento) {
       if (mudou) bairrosSelecionados = {};
       iniciarCarga(cidade, lat, lng);
@@ -1398,6 +1460,7 @@
 
     showLoading(true, 'Preparando varredura', { progress: 0 });
     led('led-poi','wait'); led('led-net','wait');
+    registrarLog('🔍 Varredura iniciada em ' + cidade);
 
     try {
       atualizarProgressoBusca(2, 'Obtendo limites da cidade…', '');
@@ -1513,6 +1576,11 @@
 
       led('led-net', celulasOk > 0 ? 'ok' : 'err');
       led('led-poi', completo ? 'ok' : 'err');
+      registrarLog(completo
+        ? '✅ Varredura concluída: ' + final.length + ' estabelecimentos'
+        : (celulasOk > 0
+          ? '⚠️ Varredura parcial: ' + final.length + ' POIs (' + falhasFinais.length + ' células falharam)'
+          : '⚠️ Overpass indisponível — ' + final.length + ' POIs locais'));
       if (completo) toast('✅ ' + final.length + ' estabelecimentos em ' + cidade, 'success', 5000);
       else if (celulasOk > 0) toast('⚠️ ' + final.length + ' POIs — ' + falhasFinais.length + '/' + totalInicial + ' células falharam. Toque em 🔍 Buscar para completar.', 'warn', 8000);
       else toast('⚠️ Servidores Overpass indisponíveis — usando ' + final.length + ' POIs (cache/lista local). Tente novamente em instantes.', 'warn', 8000);
@@ -1622,6 +1690,7 @@
       usuario, plataforma: plataformaAtual
     };
     salvarLog();
+    registrarLog('✅ Verificado: ' + poi.nome + (d !== null ? ' (a ' + Math.round(d) + ' m)' : ' (sem GPS)'));
     renderizarChipsBairros();
     renderizar();
     toast('✅ ' + poi.nome + ' verificado!', 'success', 4000);
@@ -1779,8 +1848,10 @@
         if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
       });
       led('led-net','ok');
+      registrarLog('🗺️ Rota até ' + destino.nome + ': ' + km + ' km / ' + min + ' min');
     } catch (e) {
       led('led-net','err');
+      registrarLog('❌ Rota indisponível até ' + destino.nome);
       toast('❌ Rota indisponível', 'error', 5000);
     } finally {
       showLoading(false);
@@ -1835,6 +1906,7 @@
     carregarLog();
     $('modal-user').classList.remove('show');
     toast('👤 ' + n, 'success', 3000);
+    registrarLog('👤 Fiscal identificado: ' + n);
     montarBairros();
     renderizar();
   }
